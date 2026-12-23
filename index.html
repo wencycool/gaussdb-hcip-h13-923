@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GaussDB HCIP_H13-923 题库 · 精讲版</title>
+<style>
+:root {
+  --bg: #f4f1ea;
+  --bg-soft: #faf8f3;
+  --panel: #fffdf9;
+  --ink: #1c2733;
+  --ink-soft: #3d4a5a;
+  --muted: #7a8494;
+  --line: #e6dfd2;
+  --line-soft: #efeae0;
+  --accent: #1b4a78;
+  --accent-2: #0f766e;
+  --accent-soft: #eef4fa;
+  --gold: #b7791f;
+  --gold-soft: #fbf3e3;
+  --green: #0f6b45;
+  --green-soft: #e9f6ee;
+  --red: #b43636;
+  --red-soft: #fbeceb;
+  --amber: #a65a12;
+  --amber-soft: #fdf1e2;
+  --rose: #a23b6b;
+  --rose-soft: #fbeaf2;
+  --shadow: 0 1px 2px rgba(30, 42, 56, .04), 0 6px 20px rgba(30, 42, 56, .045);
+  --serif: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--sans); font-size: 15px; line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font-family: inherit; }
+a { color: var(--accent); }
+
+/* ===== Hero ===== */
+.hero {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(900px 420px at 82% -10%, rgba(183,121,31,.22), transparent 60%),
+    radial-gradient(700px 380px at 8% 110%, rgba(15,118,110,.22), transparent 62%),
+    linear-gradient(135deg, #11243a 0%, #173a5c 55%, #1b4768 100%);
+  color: #f6f1e7; padding: 46px 24px 38px;
+}
+.hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(226,183,105,.8), transparent);
+}
+.hero-inner { max-width: 1180px; margin: 0 auto; }
+.hero-kicker {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: 12.5px; letter-spacing: .16em; color: #e7c98d; text-transform: uppercase;
+}
+.hero-kicker::before { content: ""; width: 26px; height: 1px; background: #e7c98d; opacity: .8; }
+.hero h1 {
+  margin: 12px 0 8px; font-family: var(--serif); font-weight: 700;
+  font-size: clamp(28px, 4vw, 43px); letter-spacing: .02em; line-height: 1.24;
+}
+.hero h1 span { color: #e9c886; }
+.hero-sub { margin: 0; color: rgba(246,241,231,.78); font-size: 14.5px; letter-spacing: .02em; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.stat {
+  min-width: 116px; padding: 10px 16px; border-radius: 12px;
+  background: rgba(255,255,255,.075); border: 1px solid rgba(255,255,255,.13);
+  backdrop-filter: blur(6px);
+}
+.stat b { display: block; font-family: var(--serif); font-size: 23px; line-height: 1.25; color: #fff; }
+.stat small { color: rgba(246,241,231,.72); font-size: 12px; letter-spacing: .04em; }
+
+/* ===== Toolbar ===== */
+.toolbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(250, 248, 243, .88);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+.toolbar-inner {
+  max-width: 1180px; margin: 0 auto; padding: 11px 24px;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.search-wrap { position: relative; flex: 1 1 260px; max-width: 430px; }
+.search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); opacity: .5; }
+#search {
+  width: 100%; border: 1px solid var(--line); background: #fff; color: var(--ink);
+  border-radius: 10px; padding: 9px 12px 9px 36px; font-size: 14px; outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+#search:focus { border-color: rgba(27,74,120,.55); box-shadow: 0 0 0 3px rgba(27,74,120,.1); }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill {
+  border: 1px solid var(--line); background: transparent; color: var(--ink-soft);
+  padding: 6px 12px; border-radius: 999px; font-size: 13px; cursor: pointer;
+  transition: all .18s; white-space: nowrap;
+}
+.pill:hover { border-color: #c9bfae; background: #fff; }
+.pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tool-right { display: flex; gap: 6px; margin-left: auto; }
+.ghost-btn {
+  border: 1px solid var(--line); background: #fff; color: var(--ink-soft);
+  padding: 7px 11px; border-radius: 9px; font-size: 13px; cursor: pointer; transition: all .18s;
+}
+.ghost-btn:hover { border-color: #c9bfae; color: var(--accent); }
+.count-note { font-size: 12.5px; color: var(--muted); padding-left: 2px; white-space: nowrap; }
+
+/* ===== Layout ===== */
+.shell {
+  max-width: 1180px; margin: 0 auto; padding: 28px 24px 60px;
+  display: grid; grid-template-columns: 212px minmax(0, 1fr); gap: 28px; align-items: start;
+}
+.sidebar { position: sticky; top: 78px; }
+.side-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  padding: 16px 15px; box-shadow: var(--shadow);
+}
+.side-title { font-size: 11.5px; letter-spacing: .15em; color: var(--muted); margin: 0 0 10px; text-transform: uppercase; }
+.side-nav { list-style: none; margin: 0; padding: 0; }
+.side-nav li + li { margin-top: 2px; }
+.side-nav a {
+  display: flex; align-items: center; justify-content: space-between;
+  text-decoration: none; color: var(--ink-soft); padding: 7px 9px; border-radius: 8px;
+  font-size: 13.5px; transition: background .15s, color .15s;
+}
+.side-nav a:hover { background: var(--accent-soft); color: var(--accent); }
+.side-nav a .n { color: var(--muted); font-size: 12px; }
+.progress-card { margin-top: 12px; }
+.progress-line { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-soft); margin-bottom: 7px; }
+.progress-line b { color: var(--accent); font-family: var(--serif); font-size: 14px; }
+.bar { height: 6px; border-radius: 999px; background: var(--line-soft); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: inherit; transition: width .35s; }
+.side-foot { margin-top: 10px; font-size: 12px; color: var(--muted); line-height: 1.65; }
+.side-foot button { margin-top: 6px; border: 0; background: none; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 0; font-size: 12px; }
+.side-source { margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--line); font-size: 12px; color: var(--muted); }
+.side-source a { color: var(--accent); text-decoration: none; }
+.side-source a:hover { text-decoration: underline; }
+
+main { min-width: 0; }
+.intro {
+  background: linear-gradient(180deg, #fffdf9, #fbf8f1);
+  border: 1px solid var(--line); border-radius: 14px; padding: 15px 18px;
+  color: var(--ink-soft); font-size: 13.5px; margin-bottom: 24px; box-shadow: var(--shadow);
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.intro .seal {
+  flex: 0 0 auto; width: 30px; height: 30px; border-radius: 8px; background: var(--accent-soft);
+  color: var(--accent); display: grid; place-items: center; font-family: var(--serif); font-weight: 700;
+}
+.intro p { margin: 0; }
+.intro b { color: var(--ink); }
+
+.section-head {
+  display: flex; align-items: baseline; gap: 12px; margin: 34px 0 14px;
+  padding-bottom: 9px; border-bottom: 1px solid var(--line);
+}
+.section-head:first-of-type { margin-top: 0; }
+.section-head h2 {
+  margin: 0; font-family: var(--serif); font-size: 24px; letter-spacing: .03em; color: var(--ink);
+  display: flex; align-items: center; gap: 10px;
+}
+.section-head h2::before { content: ""; width: 3px; height: 20px; background: var(--accent); border-radius: 2px; }
+.section-head .sec-count { font-size: 12.5px; color: var(--muted); font-weight: 400; }
+.section-head .sec-en { margin-left: auto; font-size: 11px; letter-spacing: .14em; color: #b2a896; text-transform: uppercase; }
+
+/* ===== Question card ===== */
+.q-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 15px;
+  padding: 18px 21px 16px; margin-bottom: 13px; box-shadow: var(--shadow);
+  transition: border-color .2s, box-shadow .2s;
+}
+.q-card:hover { border-color: #d9d0bf; }
+.q-top { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; }
+.q-no {
+  font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--accent);
+  min-width: 30px; letter-spacing: .02em;
+}
+.q-type {
+  display: inline-flex; align-items: center; padding: 1px 9px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600; letter-spacing: .04em;
+}
+.type-单选题 { background: var(--accent-soft); color: var(--accent); }
+.type-多选题 { background: var(--amber-soft); color: var(--amber); }
+.type-判断题 { background: var(--green-soft); color: var(--green); }
+.type-填空题 { background: var(--rose-soft); color: var(--rose); }
+.q-source { margin-left: auto; font-size: 11px; color: #b1a795; letter-spacing: .02em; }
+.q-text {
+  font-family: var(--serif); font-size: 16.5px; line-height: 1.8; color: var(--ink);
+  margin: 0 0 12px; font-weight: 600; letter-spacing: .01em;
+}
+.options { display: flex; flex-direction: column; gap: 7px; }
+.option {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%;
+  border: 1px solid transparent; background: transparent; color: var(--ink-soft);
+  padding: 7px 10px; border-radius: 9px; text-align: left; font-size: 14.5px; line-height: 1.65;
+  cursor: pointer; transition: background .15s, border-color .15s, color .15s;
+}
+.option:hover { background: #f7f3ea; }
+.option .letter {
+  flex: 0 0 auto; width: 23px; height: 23px; border-radius: 50%; margin-top: 1px;
+  display: grid; place-items: center; font-family: var(--serif); font-size: 12.5px; font-weight: 700;
+  color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(27,74,120,.12);
+  transition: all .15s;
+}
+.option.selected { background: var(--accent-soft); border-color: rgba(27,74,120,.32); color: var(--ink); }
+.option.selected .letter { background: var(--accent); color: #fff; }
+.option.correct { background: var(--green-soft); border-color: #9bd2b2; color: #134a31; }
+.option.correct .letter { background: var(--green); color: #fff; border-color: var(--green); }
+.option.wrong { background: var(--red-soft); border-color: #e3aaaa; color: #7b2626; }
+.option.wrong .letter { background: var(--red); color: #fff; border-color: var(--red); }
+.option .tag { margin-left: 6px; font-size: 11px; padding: 0 6px; border-radius: 4px; background: rgba(15,107,69,.11); color: var(--green); white-space: nowrap; }
+.fill-wrap { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+.fill-wrap input {
+  flex: 1; max-width: 360px; border: 1px solid var(--line); border-radius: 9px; padding: 8px 12px;
+  font-size: 14px; background: #fff; color: var(--ink); outline: none;
+}
+.fill-wrap input:focus { border-color: rgba(27,74,120,.55); box-shadow: 0 0 0 3px rgba(27,74,120,.09); }
+
+.q-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-top: 13px; }
+.btn-primary {
+  border: 1px solid var(--accent); background: var(--accent); color: #fff;
+  padding: 7px 14px; border-radius: 9px; font-size: 13px; cursor: pointer; transition: all .18s;
+}
+.btn-primary:hover { background: #163d63; border-color: #163d63; }
+.btn-reveal {
+  border: 1px solid var(--line); background: #fff; color: var(--ink-soft);
+  padding: 7px 13px; border-radius: 9px; font-size: 13px; cursor: pointer; transition: all .18s;
+}
+.btn-reveal:hover { border-color: #c9bfae; color: var(--accent); }
+.check-result { font-size: 13px; font-weight: 600; }
+.check-result.ok { color: var(--green); }
+.check-result.bad { color: var(--red); }
+
+.q-detail {
+  margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line);
+  animation: fadeIn .22s ease;
+}
+.q-detail[hidden] { display: none; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+.answer-strip {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: var(--green-soft); border: 1px solid #c4e3d2; color: #145137;
+  border-radius: 10px; padding: 9px 13px; font-size: 13.5px; margin-bottom: 12px;
+}
+.answer-strip .label { font-size: 11.5px; letter-spacing: .08em; color: #3d7b5e; }
+.answer-strip b { font-family: var(--serif); font-size: 16px; letter-spacing: .03em; }
+.answer-strip .ans-text { color: #1d5e42; }
+.exp-title { font-size: 12px; color: var(--gold); letter-spacing: .12em; font-weight: 700; margin: 0 0 5px; }
+.exp-text { margin: 0 0 12px; color: var(--ink-soft); font-size: 14.5px; line-height: 1.85; }
+.analysis-box { background: #faf8f2; border: 1px solid var(--line-soft); border-radius: 10px; padding: 10px 13px; margin-bottom: 11px; }
+.analysis-box h4 { margin: 0 0 7px; font-size: 12px; letter-spacing: .1em; color: var(--muted); font-weight: 700; }
+.analysis-item { display: flex; align-items: flex-start; gap: 8px; padding: 3px 0; font-size: 13.5px; color: var(--ink-soft); }
+.analysis-item .mark { flex: 0 0 auto; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; margin-top: 2px; }
+.analysis-item.correct .mark { background: var(--green); color: #fff; }
+.analysis-item.incorrect .mark { background: #d9d2c4; color: #6b6254; }
+.analysis-item.correct { color: #134a31; }
+.analysis-item .opt-key { font-weight: 700; font-family: var(--serif); }
+.analysis-item .opt-flag { margin-left: auto; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.analysis-item.correct .opt-flag { color: var(--green); }
+.method-box {
+  border-left: 3px solid var(--gold); background: var(--gold-soft);
+  border-radius: 0 8px 8px 0; padding: 8px 12px; font-size: 13px; color: #6e4b14; line-height: 1.75;
+}
+.method-box b { color: #5a3c0e; }
+.empty-state {
+  display: none; text-align: center; padding: 48px 20px; color: var(--muted);
+  background: var(--panel); border: 1px dashed var(--line); border-radius: 14px;
+}
+.empty-state.show { display: block; }
+
+/* ===== Answer key ===== */
+.answer-key {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 15px;
+  padding: 18px 20px; box-shadow: var(--shadow);
+}
+.key-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px 8px; margin-top: 12px; }
+.key-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  border: 1px solid var(--line-soft); background: #fcfaf5; border-radius: 7px;
+  padding: 4px 8px; font-size: 12.5px; color: var(--muted);
+}
+.key-item b { color: var(--green); font-weight: 700; font-size: 12.5px; }
+.key-item .k-no { font-family: var(--serif); }
+.footer {
+  margin-top: 42px; padding-top: 16px; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 12.5px; line-height: 1.8;
+}
+.footer a { color: var(--accent); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+/* ===== Responsive ===== */
+@media (max-width: 1040px) {
+  .shell { grid-template-columns: 1fr; padding-top: 20px; }
+  .sidebar { display: none; }
+}
+@media (max-width: 680px) {
+  .hero { padding: 32px 18px 28px; }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat { min-width: 0; padding: 8px 10px; }
+  .stat b { font-size: 20px; }
+  .toolbar-inner { padding: 9px 14px; gap: 8px; }
+  .tool-right { margin-left: 0; width: 100%; }
+  .shell { padding: 18px 12px 44px; }
+  .q-card { padding: 15px 15px 13px; }
+  .q-source { display: none; }
+  .q-text { font-size: 15.5px; }
+  .option { font-size: 14px; }
+}
+
+/* ===== Print ===== */
+@media print {
+  @page { size: A4; margin: 14mm 13mm 14mm 13mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .hero { background: #fff !important; color: #111 !important; padding: 0 0 12mm; border-bottom: 1px solid #999; }
+  .hero h1 span { color: #111; }
+  .hero-sub, .hero-kicker, .stat small { color: #555 !important; }
+  .stat { background: #fff !important; border-color: #bbb !important; }
+  .stat b { color: #111 !important; }
+  .toolbar, .sidebar, .intro, .q-actions, .empty-state, .footer { display: none !important; }
+  .shell { display: block; max-width: none; padding: 0; }
+  .section-head { margin: 8mm 0 4mm; break-after: avoid; }
+  .q-card { box-shadow: none; border: none; border-bottom: 1px solid #ddd; border-radius: 0; padding: 4mm 0; margin: 0; break-inside: avoid; }
+  .q-detail[hidden] { display: block !important; }
+  .option { padding: 1.5px 0; }
+  .option.selected { background: transparent; border-color: transparent; }
+  .q-text { font-size: 11pt; margin-bottom: 2mm; }
+  .exp-text { font-size: 9.5pt; }
+  .answer-key { border: none; padding: 0; }
+  .key-grid { grid-template-columns: repeat(6, 1fr); }
+  .key-item { border-color: #ddd; background: #fff; }
+  .footnote-print { display: block !important; font-size: 9pt; color: #666; margin-top: 6mm; }
+}
+.footnote-print { display: none; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">HCIP-GaussDB · Study Edition</div>
+    <h1>GaussDB HCIP_H13-923 <span>题库精讲</span></h1>
+    <p class="hero-sub">286 道全题整理 · 答案与逐题详解 · 理解出题意图与底层原理</p>
+    <div class="hero-stats">
+      <div class="stat"><b>286</b><small>题目总数</small></div>
+      <div class="stat"><b>88</b><small>单选题</small></div>
+      <div class="stat"><b>84</b><small>多选题</small></div>
+      <div class="stat"><b>88</b><small>判断题</small></div>
+      <div class="stat"><b>26</b><small>填空题</small></div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="search-wrap">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5b6675" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="搜索题目、选项、答案或解析（按 / 聚焦）" autocomplete="off">
+    </div>
+    <div class="filters" id="filters">
+      <button class="pill active" data-type="all">全部 286</button>
+      <button class="pill" data-type="单选题">单选 88</button>
+      <button class="pill" data-type="多选题">多选 84</button>
+      <button class="pill" data-type="判断题">判断 88</button>
+      <button class="pill" data-type="填空题">填空 26</button>
+    </div>
+    <span class="count-note" id="countNote">显示 286 / 286</span>
+    <div class="tool-right">
+      <button class="ghost-btn" id="expandAll">展开全部详解</button>
+      <button class="ghost-btn" id="collapseAll">收起全部</button>
+      <button class="ghost-btn" id="printBtn">打印</button>
+    </div>
+  </div>
+</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="side-card">
+      <p class="side-title">目录导航</p>
+      <ul class="side-nav">
+        <li><a href="#sec-单选题">单选题 <span class="n">88</span></a></li>
+        <li><a href="#sec-多选题">多选题 <span class="n">84</span></a></li>
+        <li><a href="#sec-判断题">判断题 <span class="n">88</span></a></li>
+        <li><a href="#sec-填空题">填空题 <span class="n">26</span></a></li>
+        <li><a href="#sec-答案速查">答案速查 <span class="n">286</span></a></li>
+      </ul>
+      <div class="side-source">
+        解析可结合 <a href="https://support.huaweicloud.com/gaussdb/index.html" target="_blank" rel="noopener">华为云 GaussDB 官方文档</a> 延伸学习。
+      </div>
+    </div>
+    <div class="side-card progress-card">
+      <div class="progress-line"><span>自测进度</span><b id="progText">0 / 286</b></div>
+      <div class="bar"><i id="progBar"></i></div>
+      <div class="side-foot">
+        点击选项或输入答案后，可按「核对答案」检验掌握程度。
+        <br><button id="resetProgress">重置自测进度</button>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="intro">
+      <div class="seal">讲</div>
+      <p><b>使用说明：</b>题目按「单选 → 多选 → 判断 → 填空」分组连续编号。每道题都可展开<b>答案与详解</b>，查看正确选项、解析、逐项判断与解题方法；也可先选择答案再点击「核对答案」进行自测。页面支持搜索、题型筛选、全部展开与打印。</p>
+    </div>
+    <div id="sections"></div>
+    <div class="empty-state" id="emptyState">没有找到匹配的题目，试试更换关键词或切换题型。</div>
+
+    <section id="sec-答案速查">
+      <div class="section-head">
+        <h2>答案速查</h2>
+        <span class="sec-count">286 题</span>
+        <span class="sec-en">Answer Key</span>
+      </div>
+      <div class="answer-key">
+        <p style="margin:0;color:var(--muted);font-size:13px;">按题号顺序排列，判断题括号内为“正确 / 错误”。</p>
+        <div class="key-grid" id="keyGrid"></div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <div>GaussDB HCIP_H13-923 题库 · 精讲版 · 共 286 题（单选 88 / 多选 84 / 判断 88 / 填空 26）</div>
+      <div>参考资料：<a href="https://support.huaweicloud.com/gaussdb/index.html" target="_blank" rel="noopener">华为云 GaussDB 官方文档</a>。解析用于辅助理解与复习，请以官方文档与考试大纲为准。</div>
+      <div class="footnote-print">打印版：本页已展开全部答案与详解，建议双面打印。</div>
+    </div>
+  </main>
+</div>
+
+<script>
+const QUESTIONS = [{"no": 1, "origId": 6, "type": "单选题", "question": "GaussDB的数据目录在实例初始化时创建，目录中存储了持久化的数据文件和数据库运行状态信息。下列选项中，哪个是事务提交日志的存放目录？", "options": {"A": "gs_log", "B": "pg_csnlog", "C": "pgclog", "D": "mem_log"}, "answer": ["C"], "explanation": "事务提交日志(clog)在GaussDB中存放于pgclog目录；gs_log为运行日志，pg_csnlog为CSN日志，mem_log非标准目录。"}, {"no": 2, "origId": 7, "type": "单选题", "question": "下列哪项数据流技术，可以将多个查询片段的数据，按照一定规则重组后向多个传输？", "options": {"A": "Gather", "B": "Redistribute", "C": "Nested", "D": "Broadcast"}, "answer": ["B"], "explanation": "Redistribute(重分布)将多个查询片段的数据按哈希/取模等规则重组后分发到多个下游流，实现数据重分布。"}, {"no": 3, "origId": 8, "type": "单选题", "question": "下列哪项数据流技术，可以将数据从多个查询片段聚合到一个？", "options": {"A": "Nested", "B": "Broadcast", "C": "Redistribute", "D": "Gather"}, "answer": ["D"], "explanation": "Gather(收集)将多个DN查询片段的结果聚合汇总到单个CN节点，实现多到一的数据汇聚。"}, {"no": 4, "origId": 9, "type": "单选题", "question": "下列哪种类型的参数为会话连接参数，在创建会话连接时指定，连接建立后无法修改，连接断掉后参数失效？", "options": {"A": "BACKEND", "B": "USERSET", "C": "SUSET", "D": "SIGHUP"}, "answer": ["A"], "explanation": "BACKEND(后端)参数为会话连接参数，在建立连接时指定，连接建立后不可修改，断开后失效。"}, {"no": 5, "origId": 10, "type": "单选题", "question": "下列哪种类型的参数在创建数据库的时候确定，用户无法修改，只能通过show语法或者pg-settings视图进行查看？", "options": {"A": "SUSET", "B": "USERSET", "C": "SIGHUP", "D": "INTERNAL"}, "answer": ["D"], "explanation": "INTERNAL(内部)参数在数据库创建时确定，用户无法修改，仅可通过show或pg_settings视图查看。"}, {"no": 6, "origId": 11, "type": "单选题", "question": "下列线程中，哪个是后台数据写线程，可以周期性的把数据库数据缓冲区的内容同步到磁盘上？", "options": {"A": "Bgwriter", "B": "Walwriter", "C": "Checkpointer", "D": "Postmaster"}, "answer": ["A"], "explanation": "Bgwriter(后台写)线程周期性将共享缓冲区中的脏页刷写到磁盘，降低Checkpointer压力。"}, {"no": 7, "origId": 12, "type": "单选题", "question": "下列线程中，哪个是垃圾清理线程，主要功能是对数据库的垃圾数据进行清理？", "options": {"A": "ashworker", "B": "vacuum worker", "C": "Jobworker", "D": "Percentworker"}, "answer": ["B"], "explanation": "vacuum worker(清理工作线程)负责对死元组等垃圾数据进行清理，是数据库的垃圾回收线程。"}, {"no": 8, "origId": 13, "type": "单选题", "question": "下列选项中，哪个选项不是组成ODBC架构的主要组件？", "options": {"A": "ODBC驱动程序", "B": "ODBC驱动管理程序", "C": "ODBC存储过程", "D": "应用程序"}, "answer": ["C"], "explanation": "ODBC架构由应用程序、驱动管理器、驱动程序组成，ODBC存储过程并非其架构组件。"}, {"no": 9, "origId": 14, "type": "单选题", "question": "下列选项中，哪个选项具有监控模式dbe_perf及模式下视图和函数的访问权限和授予权限？", "options": {"A": "SYSADMIN", "B": "AUDITADMIN", "C": "MONADMIN", "D": "OPRADMIN"}, "answer": ["C"], "explanation": "MONADMIN(监控管理员)拥有dbe_perf监控模式及其视图、函数的访问与授权权限。"}, {"no": 10, "origId": 15, "type": "单选题", "question": "用户在登录GauSsDB数据库时，输入密码次数超过一定次数，系统将自动锁定该账户，默认的次数是多少次？", "options": {"A": "12次", "B": "10次", "C": "8次", "D": "5次"}, "answer": ["B"], "explanation": "GaussDB参数failed_login_attempts默认值为10，即密码连续输错10次后系统自动锁定账户。"}, {"no": 11, "origId": 16, "type": "单选题", "question": "下列关于CMS选主的dcc模式的说法中，错误的是哪一个选项？", "options": {"A": "dcc本身是不满足paxos一致性协议的组件", "B": "dcc选主成功后，cms跟随DCC升主", "C": "cms和DCC的主是一致的", "D": "dcc运行包含在cms进程内"}, "answer": ["A"], "explanation": "DCC底层基于DCF共识框架，本身是满足Paxos一致性协议的组件，故'不满足Paxos'的说法错误；其余描述正确。"}, {"no": 12, "origId": 17, "type": "单选题", "question": "下列关于GOTO语句的描述中，错误的是哪一个选项？", "options": {"A": "不支持GOTO跳转到IF语句", "B": "当执行GOTO语句时，目标Label可以有一个或者多个", "C": "GOTO语句会改变原本的执行逻辑", "D": "可以实现从GOTO位置到目标语句的无条件跳转"}, "answer": ["B"], "explanation": "GOTO语句的目标Label只能有一个，不能跳转到IF/CASE等语句，且改变原有逻辑；'目标Label可有一个或多个'错误。"}, {"no": 13, "origId": 18, "type": "单选题", "question": "下列关于FQS(Fast Query Shipping)语句下发的描述中，错误的是哪一个选项？", "options": {"A": "各DN根据下推的执行计划进行执行", "B": "执行结果在CN上进行汇总", "C": "CN走执行器逻辑下发到DN", "D": "CN不通过优化器，直接生成RemoteQuery计划"}, "answer": ["A"], "explanation": "FQS(Fast Query Shipping)语句下发原理：CN不通过优化器，直接生成RemoteQuery计划，走执行器逻辑下发到DN（选项C正确）；各DN根据下推语句生成执行计划并进行执行（选项A错在写成“根据下推的执行计划进行执行”——DN是自行生成计划，而非执行现成的下推执行计划）；执行结果在CN上进行汇总（选项B正确）。本题问“错误”的选项，故选A。"}, {"no": 14, "origId": 19, "type": "单选题", "question": "下列关于触发器的描述中，错误的是哪一个选项？", "options": {"A": "可以强化约束，维护数据的完整性和一致性", "B": "可以联级运算", "C": "可以跟踪数据库内的操作，允许未经许可的更新和变化", "D": "对于约束触发器，WHEN条件的评估不会延迟，而是在执行更新操作后立即发生"}, "answer": ["C"], "explanation": "触发器可强化约束、级联运算、跟踪操作，但不会允许未经许可的更新；'允许未经许可的更新'描述错误。"}, {"no": 15, "origId": 20, "type": "单选题", "question": "下列关于分布式事务的说法中，错误的是哪一个选项？", "options": {"A": "GTM提供全局CSN保证读的强一致。", "B": "两阶段提交保证写的原子性。", "C": "两阶段提交对用户透明。", "D": "写操作不管涉及几个节点，都需使用两阶段提交。"}, "answer": ["D"], "explanation": "分布式事务中写操作若仅涉及单DN无需走两阶段提交，只有跨节点写才需2PC；'不管涉及几个节点都需2PC'错误。"}, {"no": 16, "origId": 21, "type": "单选题", "question": "下列关于匿名块特点的描述，错误的是哪一个选项？", "options": {"A": "动态构造，只能执行一次:", "B": "最简单的匿名块不执行任何命令", "C": "在任意实施块里至少有一个语句，甚至是一葛NULL语句", "D": "在数据库上建立好后，可以在其他程序中调用它们"}, "answer": ["D"], "explanation": "匿名块动态构造、仅执行一次、不能存储于数据库，因此无法在其他程序中调用；'建立后可在其他程序调用'是存储过程特性，错误。"}, {"no": 17, "origId": 22, "type": "单选题", "question": "下列哪个命令是DCC模式单独启动cm_server？", "options": {"A": "cm ctl start --server", "B": "cm ctl start -n 1", "C": "cm ctl start-z AZ1", "D": "cm ctl start"}, "answer": ["A"], "explanation": "在DCC模式下，因无etcd，需使用cm_ctl start --server命令单独启动cm_server。"}, {"no": 18, "origId": 23, "type": "单选题", "question": "在etcd模式下进行CMS选主，下列说法错误的是哪一个选项？", "options": {"A": "CMS和etcd通常都是同等部署", "B": "CMS通过etcd的键值存储与事务特性实现分布式锁竞争，确保同一时刻仅有一个主CMS生效", "C": "当etcd发生多数节点故障时，剩余的etcd节点仍然能够选出新主", "D": "一个CMS与一个etcd节点部署在一起"}, "answer": ["C"], "explanation": "etcd基于多数派选举，当多数节点故障时失去quorum无法选出新主；'剩余节点仍可选新主'错误。"}, {"no": 19, "origId": 24, "type": "单选题", "question": "在GaussDB数据库集群中，GTM有多种不同的角色，角色之间的转换是如何完成的？", "options": {"A": "由人工接入完成转换", "B": "由CM自动完成", "C": "由ETCD自动完成", "D": "由OM自动完成"}, "answer": ["B"], "explanation": "GTM角色(主/备/候选)之间的转换由CM(集群管理)组件自动完成，无需人工干预。"}, {"no": 20, "origId": 25, "type": "单选题", "question": "在GaussDB数据库集群中，故障CN是如何修复的？", "options": {"A": "使用一个正常的CN重建故障CN", "B": "剔除故障CN后，手动修复", "C": "使用CMS修复故障CN", "D": "使用OM修复故障CN"}, "answer": ["A"], "explanation": "故障CN由CM仲裁触发剔除后，使用一个正常的CN重建故障CN完成修复。"}, {"no": 21, "origId": 26, "type": "单选题", "question": "针对ANY(array expression)数组表达式的说法，下列描述错误的是哪个选项？", "options": {"A": "对比结果没有真值，则ANY的结果为false", "B": "对比结果存在真值，并且数组表达式生成至少一个值为null，则ANY的值为false", "C": "ANY(array expression)数组表达式可用于模糊匹配或替代多条件OR等多个场景中", "D": "对比结果至少获取一个真值，则ANY的结果为true"}, "answer": ["B"], "explanation": "ANY(array)只要存在任一比较为真结果即为true(不受null影响)；'存在真值且含null则结果为false'的描述错误。"}, {"no": 22, "origId": 27, "type": "单选题", "question": "为了帮助用户实现与数据库的交互，ODBC提供执行SQL语句的相关API。其中哪个API用于执行一条准备好的SQL语句？", "options": {"A": "SQLPrepare", "B": "SQLSetStmtAttr", "C": "SQLExecute", "D": "SQLExecDirect"}, "answer": ["C"], "explanation": "ODBC中SQLPrepare预编译SQL，SQLExecute用于执行已准备好的SQL语句。"}, {"no": 23, "origId": 28, "type": "单选题", "question": "下列GaussDB数据库的组件中，哪个组件负责接收来自应用的访问请求，并向客户端返回执行结果？", "options": {"A": "DN", "B": "OM", "C": "CMS", "D": "CN"}, "answer": ["D"], "explanation": "CN(协调节点)负责接收客户端访问请求、生成并执行分布式计划、向客户端返回结果。"}, {"no": 24, "origId": 29, "type": "单选题", "question": "下列GaussDB数据库模块中，哪个模块提供集群的日常运维和配置管理的管理接口、工具？", "options": {"A": "CMS", "B": "OM", "C": "ETCD", "D": "OCN"}, "answer": ["B"], "explanation": "OM(运维管理)提供集群日常运维、配置管理的接口与工具，如cm_ctl、gs_ctl等。"}, {"no": 25, "origId": 30, "type": "单选题", "question": "gs_dump命令的哪个参数用于将输出发送至指定文件路径或目录？", "options": {"A": "-t", "B": "-S", "C": "-F", "D": "-f"}, "answer": ["D"], "explanation": "gs_dump的-f参数指定导出输出文件/目录路径；-t指定表，-F指定格式，-S指定属主。"}, {"no": 26, "origId": 31, "type": "单选题", "question": "gs_dump命令的哪个参数用于指定只导出对象定义，不导出对象数据？", "options": {"A": "-t", "B": "-f", "C": "-F", "D": "-s"}, "answer": ["D"], "explanation": "gs_dump的-s参数仅导出对象定义(schema)不导出数据；-t表、-f文件、-F格式。"}, {"no": 27, "origId": 32, "type": "单选题", "question": "JDBC连接数据库的方式通常是根据安全性、性能、可扩展性和实现复杂度等因素进行选择的。哪种方式适用于对数据传输安全性要求较高的环境，如金融、医疗等行业？", "options": {"A": "国密TLS方式", "B": "非加密方式", "C": "UDS方式", "D": "SSL方式"}, "answer": ["D"], "explanation": "对传输安全性要求较高的金融、医疗等行业，应采用 SSL 方式（基于 SSL/TLS 加密传输）保障数据在传输过程中的机密性与完整性，满足高安全合规要求，故选 D（SSL方式）。B（非加密方式）不提供传输加密、C（UDS方式）仅限本地套接字通信，均不适用于跨网络高安全场景。"}, {"no": 28, "origId": 33, "type": "单选题", "question": "M-Compatibility模式的GaussDB数据库开启事务时(START TRANSACTION)，下列说法错误的是哪一个选项？", "options": {"A": "默认隔离级别为REPEATABLE-READ", "B": "支持设置隔离级别", "C": "支持同时设置多次隔离级别", "D": "支持同时设置多次事务访问模式"}, "answer": ["A"], "explanation": "M-Compatibility模式下START TRANSACTION的默认隔离级别为READ COMMITTED（读已提交），并非REPEATABLE-READ，因此\"默认隔离级别为REPEATABLE-READ\"的描述错误；本题要求选出错误的说法，故答案为A。"}, {"no": 29, "origId": 34, "type": "单选题", "question": "常用JDBC接口中，哪个接口用于执行存储过程？", "options": {"A": "java.sql.DatabaseMetaData", "B": "java.sql.PreparedStatement", "C": "java.sql.ResultSetMetaData", "D": "java.sql.CallableStatement"}, "answer": ["D"], "explanation": "JDBC中java.sql.CallableStatement接口专门用于调用和执行存储过程/函数。"}, {"no": 30, "origId": 35, "type": "单选题", "question": "当账户被锁定时间超过设定值(password_lock_time)，则当前用户自动解锁，默认值", "options": {"A": "1天", "B": "3天", "C": "5天", "D": "7天"}, "answer": ["A"], "explanation": "参数password_lock_time默认值为1天，账户被锁定超过该时间后自动解锁。"}, {"no": 31, "origId": 36, "type": "单选题", "question": "关于M兼容模式下的创建定时任务的注意事项，说法错误的是哪一个选项？", "options": {"A": "不建议用户在定时任务的待执行语句中进行涉及用户密码的相关操作", "B": "ON SCHEDULE表示定时任务执行时刻，定时任务可以通过schedule设置为执行一次，也可以设置为执行多次", "C": "系统管理员修改其他用户创建的定时任务后，被修改定时任务的所有者将切换为系统管理员，待执行语句使用普通的权限执行语句", "D": "定时任务创建完成后如果执行失败，失败原因可以通过SHOWEVENTS或在PG_JOB表中查看"}, "answer": ["C"], "explanation": "系统管理员修改他人定时任务后，所有者切换为系统管理员，且待执行语句使用系统管理员权限执行；'使用普通权限'错误。"}, {"no": 32, "origId": 37, "type": "单选题", "question": "关于Oracle和GaussDB语法差异，说法错误的是哪一个选项？", "options": {"A": "Oracle数据库对于表达式进行单层括号包裹GaussDB对于表达式需要进行双层括号包裹 通过DBE高级包来操作", "B": "Oracle数据库支持的CREATE CONTEXT、DROP CONTEXT两个DDL,GaussDB 的CONTEXT对象需要", "C": "GaussDB对象命名长度上限为128字节，Oracle为63字节", "D": "与Oracle数据库不同，GaussDB数据库对象命名默认以小写形式保存在数据库中"}, "answer": ["C"], "explanation": "GaussDB对象命名长度上限为63字节，而Oracle为128字节；选项将二者颠倒描述，故错误。"}, {"no": 33, "origId": 38, "type": "单选题", "question": "关于传统审计，数据库对象的CREATE，ALTER，DROP操作审计的审计开关是哪个？", "options": {"A": "audit_grant_revoke", "B": "audit_system_object", "C": "audit_user_violation", "D": "audit_dml_state"}, "answer": ["B"], "explanation": "传统审计中audit_system_object控制对数据库对象CREATE/ALTER/DROP操作的审计开关。"}, {"no": 34, "origId": 39, "type": "单选题", "question": "下列GOTO语句跳转到的目的Label场景，哪个是GOTO语句支持的？", "options": {"A": "从一个CASE语句的WHEN子句跳转到另外一个WHEN子句", "B": "从异常处理部分跳转到当前的BEGIN-END块", "C": "从外部块跳转到内部的BEGIN-END块", "D": "从异常处理部分跳转到上层BEGIN-END块"}, "answer": ["D"], "explanation": "GOTO语句支持从异常处理部分跳转到上层（外层）BEGIN-END块的Label；不支持在CASE的WHEN子句之间跳转(A)、不支持从异常处理跳转到当前块(B)、也不支持从外部块跳转到内部块(C)。故D正确。"}, {"no": 35, "origId": 40, "type": "单选题", "question": "PKG_SERVICE提供了多种与SQL执行、定时任务和上下文管理相关的功能。下列哪个接口的功能是读取该CONTEXT中动态定义的列值？", "options": {"A": "PKG_SERVICE.SQL_GET_VALUE", "B": "PKG_SERVICE.SQL_RUN", "C": "PKG_SERVICE.SQL_SET_RESULT_TYPE", "D": "PKG_SERVICE.SQL_NEXT_ROW"}, "answer": ["A"], "explanation": "PKG_SERVICE.SQL_GET_VALUE用于读取指定CONTEXT中动态定义的列值。"}, {"no": 36, "origId": 41, "type": "单选题", "question": "PKG_SERVICE提供了多种与SQL执行、定时任务和上下文管理相关的功能。下列哪个接口的功能是通过任务ID来删除定时任务？", "options": {"A": "PKG_SERVICE.JOB_SUBMIT", "B": "PKG_SERVICE.JOB_FINISH", "C": "PKG_SERVICE.JOB_UPDATE", "D": "PKG_SERVICE.JOB_CANCEL"}, "answer": ["D"], "explanation": "PKG_SERVICE.JOB_CANCEL通过任务ID删除(取消)指定的定时任务。"}, {"no": 37, "origId": 42, "type": "单选题", "question": "下列GaussDB组件中，哪个是负责副本一致性的仲裁组件？", "options": {"A": "CMS", "B": "OM", "C": "ETCD", "D": "CN"}, "answer": ["C"], "explanation": "ETCD是分布式一致性组件，承担副本一致性仲裁职责，是集群选主与分布式锁的基础。"}, {"no": 38, "origId": 43, "type": "单选题", "question": "下列安全通信相关的参数中，哪个参数指定服务器加密证书私钥文件，用以对公钥加密的数据进行解密？", "options": {"A": "ssl_cert_file", "B": "ssl_enc_key_file", "C": "ssl_ca_file", "D": "ssl_key_file"}, "answer": ["B"], "explanation": "ssl_enc_key_file 指定服务器的加密证书私钥文件，用于对客户端以公钥加密的数据进行解密，故B正确。"}, {"no": 39, "origId": 44, "type": "单选题", "question": "下列关于CM Server自仲裁流程的说法，错误的是哪一个选项？", "options": {"A": "CM Agent持续监控本地实例状态，周期性上报心跳数据至CM Server", "B": "CM Server连接异常时均进入pending状态", "C": "CM Server互相建立连接后，将节点编号大的CM Server投票为备", "D": "CM Server连接异常时根据各自的CM Server连接数量进行自选主"}, "answer": ["C"], "explanation": "CM Server互相建立连接后，是将节点编号大的CM Server投票为\"主\"(primary)而非\"备\"(standby)，因此\"投票为备\"的描述错误；本题要求选出错误的说法，故答案为C。"}, {"no": 40, "origId": 45, "type": "单选题", "question": "关于透明加密的特性约束，下列说法错误的是哪个选项？", "options": {"A": "不支持对压缩表进行加密", "B": "不支持基于加密表创建物化视图", "C": "不支持对加密表数据文件进行加密", "D": "不支持对属于加密表的toast文件进行加密"}, "answer": ["C"], "explanation": "透明加密(TDE)正是将加密表的数据文件加密存储，'不支持对加密表数据文件加密'说法错误。"}, {"no": 41, "origId": 46, "type": "单选题", "question": "混合部署场景下，当整个节点发生故障时，故障恢复优先级最高的组件(即最被依赖的组件)是哪一个？", "options": {"A": "CN", "B": "GTM/DN", "C": "ETCD", "D": "CMS"}, "answer": ["C"], "explanation": "混合部署下整节点故障的恢复依赖路径为ETCD→CMS→GTM/DN→CN，ETCD最基础、最被依赖，恢复优先级最高。"}, {"no": 42, "origId": 47, "type": "单选题", "question": "下列关于Go驱动的描述中，错误的是哪一个选项？", "options": {"A": "Go驱动不支持Tx接口进行事务管理", "B": "Go驱动提供Prepare方法用于预编译SQL", "C": "Go驱动提供接口如db.Exec、db.Query等，可用于SQL的执行与查询", "D": "Go驱动提供ColumnType接口用于查询数据库中列属性信息"}, "answer": ["A"], "explanation": "Go驱动通过database/sql的Tx接口进行事务管理，'不支持Tx接口'说法错误。"}, {"no": 43, "origId": 48, "type": "单选题", "question": "PKG_UTIL提供了一系列的接口，支持LOB、BFILE、RAW等数据类型的处理、文件管理、随机数生成、客户端信息操作及异常处理等功能。下列哪个接口的功能是将一个文件句柄中的数据写入到物理文件中？", "options": {"A": "PKG_UTIL.FILE_WRITE_RAW", "B": "PKG_UTIL.FILE_REMOVE", "C": "PKG_UTIL.FILE_CLOSE", "D": "PKG_UTIL.FILE_FLUSH"}, "answer": ["D"], "explanation": "PKG_UTIL.FILE_FLUSH将一个文件句柄缓冲区中的数据写入（刷新）到物理文件中；FILE_WRITE_RAW用于写入RAW类型数据、FILE_REMOVE删除文件、FILE_CLOSE关闭文件句柄。故D正确。"}, {"no": 44, "origId": 49, "type": "单选题", "question": "PL/SQL语句块中，声明的变量有作用域，变量的作用域表示变量在代码块中的可访问性和可用性。下列关于变量的作用域说法错误的是哪个选项？", "options": {"A": "在外部块定义的变量，可以在嵌套块中使用", "B": "外部块可以访问嵌套块中的变量", "C": "块结构强制变量必须先声明后使用，即变量在过程内有不同作用域、不同的生存期", "D": "同一变量可以在不同的作用域内定义多次，内层的::定义会覆盖外层的定义"}, "answer": ["B"], "explanation": "正确答案为B。PL/SQL块结构中外部块定义的变量对嵌套块可见，但嵌套块内的局部变量作用域仅限本块，外部块无法访问，故B说法错误。A、C、D均符合作用域规则。"}, {"no": 45, "origId": 50, "type": "单选题", "question": "SELECT DECODE('A', 'B', 1, 'A', 2, 0)运行结果是？", "options": {"A": "0", "B": "A", "C": "2", "D": "1"}, "answer": ["C"], "explanation": "正确答案为C。DECODE按(key,if1,then1,...,else)顺序匹配，首个参数'A'依次比对'B'不符、'A'相符，返回对应值2。其余选项均未命中匹配结果。"}, {"no": 46, "origId": 51, "type": "单选题", "question": "哪个复合查询子句用于计算多个SELECT语句返回行集合的并集，且不包含重复的行？", "options": {"A": "UNION", "B": "INTERSECT", "C": "EXCEPT", "D": "UNION ALL"}, "answer": ["A"], "explanation": "正确答案为A。UNION对多个SELECT结果集求并集并自动去重，UNION ALL保留重复行，INTERSECT求交集，EXCEPT求差集，故符合题意的仅UNION。"}, {"no": 47, "origId": 52, "type": "单选题", "question": "启用定时任务功能后，job_scheduler线程会在定时间间隔轮询pg-job系统表，系统设置定时任务检查周期默认是多少？", "options": {"A": "1s", "B": "20s", "C": "10s", "D": "15s"}, "answer": ["A"], "explanation": "正确答案为A。启用定时任务后job_scheduler线程按固定间隔轮询pg_job系统表，系统默认的定时任务检查周期为1秒，其余选项时长均不符。"}, {"no": 48, "origId": 53, "type": "单选题", "question": "数据库中收到的一次不在事务块中的执行请求，JDBC接口执行相应SQL语句时，下列说法错误的是哪个选项？", "options": {"A": "事务块中不支持vacuum操作", "B": "多条语句，如果其中有一个语句失败，那么整个请求都将会被回滚", "C": "如果含有多条语句，将会被打包成一个事务", "D": "事务块中支持vacuum操作"}, "answer": ["D"], "explanation": "正确答案为D。VACUUM属于非事务型维护操作，GaussDB不允许在事务块中执行，因此'事务块中支持vacuum'的说法错误。A、B、C均描述正确。"}, {"no": 49, "origId": 54, "type": "单选题", "question": "通过cm_ctl start命令启动数据库集群时，通过哪个参数指定某个节点实例所在DN分片？", "options": {"A": "-R", "B": "NODEID", "C": "-m resume", "D": "-D"}, "answer": ["A"], "explanation": "正确答案为A。cm_ctl start中以-R指定某个节点实例所在的DN分片，且需配合-n与-D参数使用；-D指定数据目录，-m resume为修复模式。"}, {"no": 50, "origId": 55, "type": "单选题", "question": "为了帮助用户实现与数据库的交互，ODBC提供执行SQL语句的相关API。其中哪个API用于执行一条单选题准备好的SQL语句？", "options": {"A": "SQLPrepare", "B": "SQLSetStmtAttr", "C": "SQLExecute", "D": "SQLExecDirect"}, "answer": ["C"], "explanation": "正确答案为C。ODBC中SQLPrepare用于准备SQL、SQLExecute用于执行已准备好的语句、SQLExecDirect直接执行，题干问执行Prepared语句，故选SQLExecute。"}, {"no": 51, "origId": 56, "type": "单选题", "question": "为了帮助用户实现与数据库的交互，ODBC提供执行SQL语句的相关API。其中哪个API用于设置语句属性？", "options": {"A": "SQLPrepare", "B": "SQLExecute", "C": "SQLExecDirect", "D": "SQLSetStmtAt"}, "answer": ["D"], "explanation": "正确答案为D。ODBC提供的SQLSetStmtAttr用于设置语句相关属性（如游标类型、并发方式），SQLPrepare准备语句、SQLExecute执行语句，均非设置属性接口。"}, {"no": 52, "origId": 57, "type": "单选题", "question": "GaussDB的数据目录录在实例初始化时创建，目录中存储了持久化的数据文件和数据库运行状态信息。下列选项中，哪个是服务端运行日志的存放目录？", "options": {"A": "pg_clog", "B": "gs_log", "C": "pg_csnlog", "D": "mem_log"}, "answer": ["B"], "explanation": "正确答案为B。GaussDB数据目录中gs_log为服务端运行日志存放目录，mem_log存放内存上下文报告，pg_clog与pg_csnlog分别存放事务提交与CSN日志。"}, {"no": 53, "origId": 58, "type": "单选题", "question": "CN下发SQL计划到DN执行的分布式计划，适用于下列哪个场景？", "options": {"A": "执行时仅仅CN和DN之间有数据交互的复杂语句", "B": "语句可以完全下推到多个DN上执行，且DN之间不需要数据交互", "C": "语句可以直接在一个DN执行", "D": "执行时CN和DN之间，DN和DN之间有数据交互的复杂语句"}, "answer": ["D"], "explanation": "正确答案为D。分布式计划中CN将SQL计划下发DN执行，适用于CN与DN、DN与DN之间需数据交互的复杂语句；可下推且无交互适用下推计划，单DN则走单DN计划。"}, {"no": 54, "origId": 59, "type": "单选题", "question": "JDBC驱动程序中的ResultSet对象提供了丰富的方法，以获取结果集中的数据，其中哪个是按列名获取String型数据？", "options": {"A": "getString (int columnindex)", "B": "getString (String columnLabel)", "C": "getDate (int columnindex)", "D": "getint (String columnLabel)"}, "answer": ["B"], "explanation": "正确答案为B。ResultSet以getString(String columnLabel)按列名获取字符串数据，getString(int)按列序号，getDate取日期，getInt取整型，题干明确按列名故为B。"}, {"no": 55, "origId": 60, "type": "单选题", "question": "DBE_LOB是一系列用于处理LOB的接口函数，通常用于与数据库中的大数据文件进行交互。下列哪个接口的功能是根据指定长度及起始位置偏移将BUFFER中内容写入到LOB中？", "options": {"A": "DBE LOB. READ", "B": "DBE LOB. LOB READ", "C": "DBE LOB.WRITE APPEND", "D": "DBE LOB. WRITE"}, "answer": ["D"], "explanation": "正确答案为D。DBE_LOB.WRITE按指定偏移与长度将BUFFER内容写入LOB，WRITE APPEND为追加写入，READ/LOB READ为读取，题干描述写入语义故为WRITE。"}, {"no": 56, "origId": 61, "type": "单选题", "question": "DBE_TASK高级包的哪个接口用于修改定时任务的下次执行时间属性？", "options": {"A": "DBE TASK.RUN", "B": "DBE TASK.NEXT TIME", "C": "DBE TASK.INTERVAL", "D": "DBE TASK.CONTENT"}, "answer": ["B"], "explanation": "正确答案为B。DBE_TASK中NEXT_TIME用于修改定时任务的下次执行时间属性，INTERVAL改间隔，CONTENT改任务内容，RUN用于立即运行任务，故NEXT_TIME符合题意。"}, {"no": 57, "origId": 62, "type": "单选题", "question": "GaussDB使用OPENFOR的方式在存储过程内执行动态查询语句。下列选项中，哪个选项不是该方式的特点或适用场景？", "options": {"A": "在需要多次提取数据时非常有效", "B": "将查询结果集保存在游标中，并逐行提取", "C": "适合处理多行查询结果", "D": "适用于需要并行处理或小数据量处理的场景"}, "answer": ["D"], "explanation": "正确答案为D。OPENFOR方式将结果集存于游标并逐行提取，适合多行结果与多次提取，并行处理或小数据量并非其特点；A、B、C均为其适用特征。"}, {"no": 58, "origId": 64, "type": "单选题", "question": "cm_ctlSwitchover-A命令的作用是什么？", "options": {"A": "重置集群主备关系为初始配置状态", "B": "指定AZ的数据库主备倒换", "C": "指定实例的数据库主备倒换", "D": "将所有GTM、DN实例统一从主切换到备"}, "answer": ["D"], "explanation": "正确答案为D。cm_ctl switchover -A将所有GTM、DN实例统一从主切换到备，并选相应分片其它实例升主；-a为重置主备关系，-n/-z为指定实例或AZ倒换。"}, {"no": 59, "origId": 65, "type": "单选题", "question": "cm_ctlSwitchover-a命令的作用是什么？", "options": {"A": "指定AZ的数据库主备倒换", "B": "指定实例的数据库主备倒换", "C": "重置集群主备关系为初始配置状态", "D": "将所有GTM、DN实例统一从主切换到备"}, "answer": ["C"], "explanation": "正确答案为C。cm_ctl switchover -a的作用是重置集群主备关系为初始配置状态；-A为统一主备切换，-n/-z分别指定实例或AZ倒换，故C正确。"}, {"no": 60, "origId": 66, "type": "单选题", "question": "cm_ctlSwitchove命令的哪个参数将所有GTM、DN实例统一从主切换到备？", "options": {"A": "-A", "B": "-a", "C": "-t", "D": "-f"}, "answer": ["A"], "explanation": "正确答案为A。cm_ctl switchover的-A参数将所有GTM、DN实例统一从主切换到备；-a为重置配置，-t设超时，-f配合-n/-D指定类型切换，故选-A。"}, {"no": 61, "origId": 67, "type": "单选题", "question": "GaussDB提供了多种修改参数的方法，用户可以针对数据库、用户、会话进行设置。下列关于参数的说法错误的是哪一个选项？", "options": {"A": "参数取值有整型、浮点型、字符串、布尔型和枚举型五类", "B": "参数名称不区分大小写", "C": "CN和DN参数不可以同时进行设置，其他类型的参数能同时进行设置", "D": "对于有单位的参数，在设置时请指定单位，否则将使用默认的单位"}, "answer": ["C"], "explanation": "正确答案为C。GaussDB支持使用一条命令在CN和DN上同时设置参数，'CN和DN不可同时设置'的说法错误。A、B、D关于参数类型与单位描述均正确。"}, {"no": 62, "origId": 68, "type": "单选题", "question": "cm_ctl query命令的哪个参数显示集群所有异常实例？", "options": {"A": "-X", "B": "-C", "C": "-S", "D": "-F"}, "answer": ["A"], "explanation": "正确答案为A。cm_ctl query的-X参数用于显示集群所有异常实例，需配合-v与-C使用；-C显示详情，-S显示状态，-F显示Fenced UDF状态，故A符合题意。"}, {"no": 63, "origId": 69, "type": "单选题", "question": "CN故障后，CM仲裁触发自动CN剔除，将该CN信息从所有其他CN节点中删除，该过程大约耗时多久？", "options": {"A": "25秒", "B": "30秒", "C": "3秒", "D": "6秒"}, "answer": ["C"], "explanation": "正确答案为C。CN故障后CM仲裁触发自动剔除，将该CN信息从其他CN删除，此过程耗时约3秒；其余时长与教材不符。"}, {"no": 64, "origId": 70, "type": "单选题", "question": "DBE-SESSION接口主要用于会话级的上下文管理，包括设置、清除和查找上下文中的属性值，同时也单选提供了修改PL/SQL包状态的功能。下列哪个接口的功能是设置指定context下，某一属性(attribute)的值(value)?", "options": {"A": "DBE SESSION. SET CONTEXT", "B": "DBE SESSION. CLEAR CONTEXT", "C": "DBE SESSION. SEARCH CONTEXT", "D": "DBE SESSION. MODIFY PACKAGE STATE"}, "answer": ["A"], "explanation": "正确答案为A。DBE_SESSION.SET_CONTEXT用于在指定context下设置某属性(attribute)的值(value)；CLEAR清除、SEARCH查找、MODIFY_PACKAGE_STATE改包状态，故A正确。"}, {"no": 65, "origId": 71, "type": "单选题", "question": "DBE-STATS接口提供了对数据库统计信息的全面管理功能，涵盖了锁定、解锁、恢复、清除、导入、单选题导出以及设置和删除统计信息的操作。下列哪个接口的功能是清除指定时间节点前的所有历史统计信息？", "options": {"A": "DBE STATS.RESTORE TABLE STATS", "B": "DBE STATS.PURGE STATS", "C": "DBE STATS.RESTORE COLUMN STATS", "D": "DBE STATS.GET STATS HISTORY RETENTION"}, "answer": ["B"], "explanation": "正确答案为B。DBE_STATS.PURGE_STATS用于清除指定时间节点之前的所有历史统计信息；RESTORE为恢复统计信息，GET_STATS_HISTORY_RETENTION取保留期，故B正确。"}, {"no": 66, "origId": 72, "type": "单选题", "question": "M-Compatibility模式数据库下extra_float_digits的默认值是多少？", "options": {"A": "3", "B": "2", "C": "1", "D": "0"}, "answer": ["D"], "explanation": "正确答案为D。M-Compatibility模式数据库下，GUC参数extra_float_digits默认值为0（ODBC连接时内核会临时设为2），其余取值均非该模式默认值。"}, {"no": 67, "origId": 73, "type": "单选题", "question": "Oracle中默认情况下的DATE类型在GaussDB中被映射为什么数据类型？", "options": {"A": "TIMESTAMP WITH TIME ZONEA", "B": "TIMESTAMP WITHOUT TIME ZONE", "C": "TIMESTAMP", "D": "TIME"}, "answer": ["B"], "explanation": "正确答案为B。Oracle默认DATE类型在GaussDB中被映射为TIMESTAMP WITHOUT TIME ZONE；其TIMESTAMP同样映射为此类型，带时区则用TIMESTAMPTZ，故B正确。"}, {"no": 68, "origId": 246, "type": "单选题", "question": "在分布式执行计划的类型中，stream计划下发SQL语句的分布式执行方式，其适用场景是哪个？", "options": {"A": "语句可以完全下推到多个DN上执行，且DN之间不需要数据交互。", "B": "执行时CN和DN之间、DN和DN之间有数据交互的复杂语句。", "C": "语句可以直接在一个DN执行(单shard语句)。", "D": "语句可以直接在一个CN执行(单shard语句)。"}, "answer": ["B"], "explanation": "Stream计划用于CN与DN、DN与DN之间存在数据交互的复杂分布式语句，需跨节点流转数据，故选B。"}, {"no": 69, "origId": 247, "type": "单选题", "question": "哪个配置文件用于数据库访问控制，允许指定地址的应用程序通过指定数据库用户以指定的方式访问数据库？", "options": {"A": "gaussdb.state", "B": "gs_ident.conf", "C": "gaussdb.conf", "D": "gs_hba.conf"}, "answer": ["D"], "explanation": "gs_hba.conf是数据库访问控制配置文件，用于指定客户端IP、数据库用户及认证方式访问数据库；注意是下划线非连字符。"}, {"no": 70, "origId": 248, "type": "单选题", "question": "哪个组件负责生成和维护全局事务，确保全局事务一致性？", "options": {"A": "CN", "B": "DN", "C": "GTM", "D": "ETCD"}, "answer": ["C"], "explanation": "GTM(全局事务管理器)负责生成并维护全局事务ID(CSN)，保证分布式事务的全局一致性。"}, {"no": 71, "origId": 249, "type": "单选题", "question": "关于EVENT定时任务注意事项，说法错误的是哪一个选项？", "options": {"A": "定时任务相关操作只有sql_compatibility = 'B'时支持。", "B": "只有sysadmin用户可以操作(创建/修改/删除)定时任务。", "C": "定时任务时间间隔interval表达式目前兼容了浮点数语法", "D": "同一database下不支持同名定时任务。"}, "answer": ["B"], "explanation": "EVENT定时任务非sysadmin用户也可在被授权后创建/修改/删除；题干称只有sysadmin可操作的说法错误。"}, {"no": 72, "origId": 250, "type": "单选题", "question": "可以通过配置哪个参数，在新增数据量超过阈值时触发ANALYZE？", "options": {"A": "autovacuum_max_workers", "B": "autovacuum_naptime", "C": "autovacuum_analyze", "D": "autovacuum_analyze_threshold"}, "answer": ["D"], "explanation": "autovacuum_analyze_threshold设定新增数据量阈值，超过后触发自动ANALYZE收集统计信息。"}, {"no": 73, "origId": 251, "type": "单选题", "question": "autovacuum参数控制数据库自动清理线程的启动。自动清理线程运行的前提是什么？", "options": {"A": "track_counts打开", "B": "autoanalyze打开", "C": "autovacuum的打开", "D": "autovacuum_mode打开"}, "answer": ["A"], "explanation": "自动清理线程运行前提是track_counts参数开启(用于采集表的增删改活动统计)，否则autovacuum无法工作。"}, {"no": 74, "origId": 252, "type": "单选题", "question": "autoanalyze_timeout参数可以设置autoanalyze的超时时间，该参数的默认值是多少秒？", "options": {"A": "100", "B": "200", "C": "300", "D": "500"}, "answer": ["C"], "explanation": "autoanalyze_timeout用于控制单表autoanalyze的超时时间，默认值为300秒。"}, {"no": 75, "origId": 253, "type": "单选题", "question": "下列选项中，哪一个选项不属于GaussDB节点修复的约束？", "options": {"A": "节点状态必须为异常，才能进行修复。", "B": "数据库处于关闭状态，且没有加锁。", "C": "修复节点的实例必须为\"正常\"或\"降级\"状态。", "D": "单副本实例不支持节点修复。"}, "answer": ["B"], "explanation": "正确答案为B。节点修复约束要求数据库处于启动状态且未加锁，'数据库处于关闭状态'不属于约束条件；A、C、D均为教材明确的修复前置约束，故B为不属于项。"}, {"no": 76, "origId": 254, "type": "单选题", "question": "下列选项中，哪一个选项不属于GaussDB节点替换的约束？", "options": {"A": "正常的etcd个数必须大于etcd总个数的一半。", "B": "每个dn分片至少有一个正常，被替换主机上不能存在主dn。", "C": "单副本实例不支持节点替换。", "D": "替换节点与原节点的磁盘规划、挂载路径需保持一致，且实例磁盘满盘状态下可以进行节点替换。"}, "answer": ["D"], "explanation": "节点替换要求磁盘规划与挂载路径一致，且磁盘满盘状态下不允许替换；D中'满盘可替换'说法错误，不属于约束。"}, {"no": 77, "origId": 255, "type": "单选题", "question": "以下关于触发器的注意事项，说法错误的是哪一个选项？", "options": {"A": "当前仅支持在普通行存表和临时表上创建触发器，不支持在unlogged表等类型表上创建触发器。", "B": "如果为同一事件定义了多个相同类型的触发器，则按触发器的名称字母顺序触发它们。", "C": "执行触发器语句时是用触发器创建者的身份进行权限判断的。", "D": "执行创建触发器操作的用户需要拥有指定表的TRIGGER权限或被授予了CREATE ANY TRIGGER权限。"}, "answer": ["A"], "explanation": "触发器当前仅支持在普通行存表上创建，不支持临时表、unlogged表；A称支持临时表错误。"}, {"no": 78, "origId": 256, "type": "单选题", "question": "下列关于自定义函数的说法，错误的是哪一个选项？", "options": {"A": "在函数内部使用未声明的变量，函数被调用时会报错。", "B": "重载的函数在调用时变量不需要明确具体的类型。", "C": "不支持仅默认值不同的函数重载。", "D": "不支持仅返回的数据类型不同的函数重载。"}, "answer": ["B"], "explanation": "重载函数调用时必须通过参数类型明确区分具体重载，题干称不需明确类型错误；且不支持仅默认值或仅返回类型不同的重载。"}, {"no": 79, "origId": 257, "type": "单选题", "question": "创建自定义函数时，哪个参数表示该函数不能修改数据库？", "options": {"A": "VOLATILE", "B": "IMMUTABLE", "C": "STABLE", "D": "NOT FENCED"}, "answer": ["C"], "explanation": "自定义函数属性中，STABLE 表示该函数不能修改数据库，且对相同参数值在同一次表扫描里返回值不变；IMMUTABLE 强调相同参数必返回相同结果；VOLATILE 可修改数据库。故表示“不能修改数据库”的是 STABLE，答案选 C。"}, {"no": 80, "origId": 258, "type": "单选题", "question": "cursor类的哪个方法能够执行SQL命令所有参数序列或序列中的SQL映射？", "options": {"A": "executemany方法", "B": "execute方法", "C": "cursor方法", "D": "fetchone方法"}, "answer": ["A"], "explanation": "cursor.executemany(seq_of_params)可对参数序列批量执行同一条SQL命令，适用于批量插入等场景。"}, {"no": 81, "origId": 259, "type": "单选题", "question": "ODBC的哪个接口从结果集中取下一行的数据，并返回所有被绑定列的数据？", "options": {"A": "SQLExecute", "B": "SQLGetData", "C": "SQLExecDirect", "D": "SQLFetch"}, "answer": ["D"], "explanation": "ODBC的SQLFetch接口用于从结果集中取下一行数据，并返回所有被绑定列的数据。"}, {"no": 82, "origId": 260, "type": "单选题", "question": "cursor类的哪个方法从类文件对象文件中读取数据，并将它们附加指定的表中？", "options": {"A": "fetchall方法", "B": "copy_from方法", "C": "fetchone方法", "D": "executemany方法"}, "answer": ["B"], "explanation": "cursor.copy_from(file, table)从类文件对象读取数据并追加(附加)到指定表中，用于高速COPY导入。"}, {"no": 83, "origId": 261, "type": "单选题", "question": "password_encryption_type参数的哪个值表示采用sm3方式对密码加密？", "options": {"A": "0", "B": "1", "C": "2", "D": "3"}, "answer": ["D"], "explanation": "password_encryption_type=3表示采用国密sm3算法对密码加密；0=MD5,1=sha256+MD5,2=sha256(默认),3=sm3。"}, {"no": 84, "origId": 262, "type": "单选题", "question": "行级访问控制策略不可以应用到下列哪个操作？", "options": {"A": "UPDATE", "B": "INSERT", "C": "DELETE", "D": "SELECT"}, "answer": ["B"], "explanation": "行级访问控制策略仅可应用于SELECT、UPDATE、DELETE，不支持应用于INSERT和MERGE操作，故选INSERT(B)。"}, {"no": 85, "origId": 263, "type": "单选题", "question": "下列系统表中，哪个系统表用于记录统一审计的主体信息，每条记录对应一个审计策略？", "options": {"A": "GS_AUDITING_POLICY_ACCESS", "B": "GS_AUDITING_POLICY_PRIVILEGES", "C": "GS_AUDITING_POLICY_FILTERS", "D": "GS_AUDITING_POLICY"}, "answer": ["D"], "explanation": "GS_AUDITING_POLICY系统表记录统一审计策略的主体信息，每条记录对应一个审计策略；其余为权限/过滤等子表。"}, {"no": 86, "origId": 264, "type": "单选题", "question": "下列关于动态数据脱敏的特性约束说法错误的是哪一个选项？", "options": {"A": "仅支持SYSADMIN属性的用户创建动态数据脱敏策略", "B": "仅支持对只包含COLUMN属性的资源标签做脱敏", "C": "仅支持对普通表且为永久表的列进行数据脱敏", "D": "仅支持对SELECT直接查询到的数据进行脱敏"}, "answer": ["A"], "explanation": "动态脱敏策略可由具备POLADMIN或SYSADMIN属性用户或初始用户创建，并非仅SYSADMIN，故A说法错误。"}, {"no": 87, "origId": 265, "type": "单选题", "question": "下列传统审计的配置项中，哪个用于创建一个新审计日志文件的时间间隔？", "options": {"A": "audit_space_limit", "B": "audit_resource_policy", "C": "audit_directory", "D": "audit_rotation_interval"}, "answer": ["D"], "explanation": "audit_rotation_interval用于设置创建新审计日志文件的时间间隔；audit_space_limit是空间上限，audit_directory是目录。"}, {"no": 88, "origId": 284, "type": "单选题", "question": "SELECT DECODE ('A','B',1,'A',2);以上SQL语句的运行结果是什么？", "options": {"A": "A", "B": "B", "C": "2", "D": "1"}, "answer": ["C"], "explanation": "DECODE按顺序比较：'A'≠'B'不匹配，'A'='A'匹配，返回对应值2，故结果为2。"}, {"no": 89, "origId": 1, "type": "多选题", "question": "GaussDB的核心优势包括（ ）", "options": {"A": "高可用", "B": "高性能", "C": "高安全", "D": "高兼容"}, "answer": ["A", "B", "C"], "explanation": "A高可用：多副本与故障自动切换保障业务连续；B高性能：分布式架构与并行执行提升吞吐；C高安全：获CC EAL4+等权威安全认证。三者均为GaussDB核心优势。"}, {"no": 90, "origId": 2, "type": "多选题", "question": "集中式架构的核心组件有（ ）", "options": {"A": "DN", "B": "CN", "C": "ETCD", "D": "CMS"}, "answer": ["A", "C", "D"], "explanation": "A数据节点DN负责存储与计算，是集中式必含组件；C ETCD提供分布式协调与配置管理；D CMServer负责集群管理与仲裁。三者构成集中式核心，CN为分布式组件不选。"}, {"no": 91, "origId": 3, "type": "多选题", "question": "GaussDB支持的索引类型及其适用场景有（ ）", "options": {"A": "B-tree:等值查询、范围查询", "B": "Hash:等值查询（不支持范围）", "C": "GIN:数组、JSON等多值类型", "D": "GiST:地理信息、全文搜索"}, "answer": ["A", "B", "C", "D"], "explanation": "GaussDB支持B-tree(等值/范围)、Hash(等值)、GIN(数组/JSON多值)、GiST(地理/全文)等索引，各选项场景描述均正确，故全选。"}, {"no": 92, "origId": 4, "type": "多选题", "question": "数据库迁移的风险及应对措施有（ ）", "options": {"A": "数据丢失风险（迁移前备份）", "B": "性能下降风险（迁移后优化）", "C": "业务中断风险（选择合适时间窗口）", "D": "兼容性风险（提前进行适配测试）"}, "answer": ["A", "B", "C", "D"], "explanation": "数据库迁移常见风险含数据丢失、性能下降、业务中断、兼容性四类，对应措施分别是迁移前备份、迁移后优化、选时间窗口、提前适配测试，四项均正确。"}, {"no": 93, "origId": 5, "type": "多选题", "question": "数据库生命周期管理包括（ ）", "options": {"A": "设计与部署", "B": "运行与维护", "C": "性能优化", "D": "迁移与升级"}, "answer": ["A", "B", "C", "D"], "explanation": "数据库生命周期管理覆盖设计部署、运行维护、性能优化、迁移升级全过程，四个选项均属于生命周期管理范畴，故全选。"}, {"no": 94, "origId": 63, "type": "多选题", "question": "GaussDB数据库不支持对下列哪些数据库对象定义行级访问控制策略？", "options": {"A": "行存分区表", "B": "列存分区表", "C": "外表", "D": "视图"}, "answer": ["C", "D"], "explanation": "C外表：行级访问控制不支持对外表定义策略；D视图：明确不支持对视图定义行级访问控制策略。行存/列存分区表等均支持，故不支持的仅C、D两项。"}, {"no": 95, "origId": 74, "type": "多选题", "question": "LIMIT20OFFSET5以上子句与下列选项中的哪些子句是等效的?", "options": {"A": "OFFSET 5 LIMIT 20", "B": "OFFSET 5, 20", "C": "LIMIT 5,20", "D": "LIMIT 5 OFFSET 20"}, "answer": ["A", "C"], "explanation": "GaussDB（M-Compatibility 模式）兼容 MySQL 的 LIMIT 语法。`LIMIT 20 OFFSET 5` 的等价写法有：标准写法 A「OFFSET 5 LIMIT 20」，以及 MySQL 风格逗号写法 C「LIMIT 5,20」（逗号前为偏移量、后为行数，即偏移 5、取 20 行，等价于 OFFSET 5 LIMIT 20）。B「OFFSET 5, 20」与 D「LIMIT 5 OFFSET 20」（偏移量变为 20）均不正确，故答案选 A、C。"}, {"no": 96, "origId": 75, "type": "多选题", "question": "关于子查询必须遵守的几个规则，下列说法正确的是哪几个选项？", "options": {"A": "子查询返回多于一行，只能与多值运算符一起使用", "B": "子查询必须用括号括起来", "C": "BETWEEN运算符可以与子查询一起使用", "D": "子查询在SELECT子句中只能有一个列，除非在主查询中有多列，与子查询的所选列进行比较"}, "answer": ["A", "B", "D"], "explanation": "A子查询返回多于一行只能与多值运算符配合；B子查询必须用括号括起来；D SELECT子查询只能有一列除非主查询多列与之比较。三者均为子查询必须遵守的规则。"}, {"no": 97, "origId": 76, "type": "多选题", "question": "如果主机需要远程连接数据库，必须在数据库系统的配置文件中增加此主机的信息，并且进行客户端接入认证，GaussDB支持哪几种认证方式？", "options": {"A": "SSL加密", "B": "口令认证", "C": "基于主机的认证", "D": "存储认证"}, "answer": ["A", "B", "C"], "explanation": "A SSL加密保障通信安全；B口令认证为常用身份校验；C基于主机的认证通过gs_hba.conf控制来源。三者均为GaussDB支持的客户端接入认证方式。"}, {"no": 98, "origId": 77, "type": "多选题", "question": "条件语句的主要作用参数或者语句是否满足已给定的条件，根据判定结果执行相应的操作。GaussDB在存储过程的条件语句中，有哪些形式的IF语句？", "options": {"A": "IF THEN_ELSE IF", "B": "IF THEN ELSIF ELSE", "C": "IF THEN ELSE", "D": "IF THEN ELSEIF ELSE"}, "answer": ["A", "B", "C", "D"], "explanation": "GaussDB存储过程条件语句支持IF THEN_ELSE IF、IF THEN ELSIF ELSE、IF THEN ELSE及IF THEN ELSEIF ELSE等多种形式，故A、B、C、D均正确。"}, {"no": 99, "origId": 78, "type": "多选题", "question": "游标在WHILE语句、LOOP语句中的使用称为游标循环，一般这种循环都需要使用哪些语句？", "options": {"A": "CLOSE语句", "B": "END语句", "C": "OPEN语句", "D": "FETCH语句"}, "answer": ["A", "C", "D"], "explanation": "游标循环中C OPEN打开游标、D FETCH逐行提取、A CLOSE关闭游标，三者为循环必需；B END为块结束关键字而非游标操作语句，故不选。"}, {"no": 100, "origId": 79, "type": "多选题", "question": "在GaussDB的内存模型中，动态内存的大小跟哪些东西是强相关的？", "options": {"A": "打开的表数量", "B": "运行的SQL数量", "C": "活跃会话数", "D": "线程数"}, "answer": ["A", "B", "C", "D"], "explanation": "动态内存与A打开的表数量、B运行的SQL数量、C活跃会话数、D线程数均强相关，会随负载动态变化，故四项全选。"}, {"no": 101, "origId": 80, "type": "多选题", "question": "主DN故障后，需要DN主备倒换。关于该过程，下列说法正确的是哪几个选项？", "options": {"A": "备DN需要进行switchover，然后备DN升主，开始接管业务", "B": "failover的过程中备DN是独立完成的，不需要和主DN进行交互", "C": "failover的过程中备DN不是独立完成的，需要和主DN进行交互", "D": "备DN需要进行failover，然后备DN升主，开始接管业务"}, "answer": ["B", "D"], "explanation": "B备DN在failover过程中独立完成升主，无需与原主DN交互；D备DN执行failover后升主接管业务。A、C关于switchover及需交互的描述不符合failover机制。"}, {"no": 102, "origId": 81, "type": "多选题", "question": "子查询按照内外层查询的关联性又可分为非关联子查询和关联子查询。下列哪些属于相关子查询的特点？", "options": {"A": "先执行父查询，再执行子查询", "B": "子查询的执行不依赖于外层父查询的任何属性值", "C": "每执行一次父查询，子查询都要重新计算一次", "D": "子查询先将值查询出来，再返回给外层查询:"}, "answer": ["A", "C"], "explanation": "A相关子查询先执行父查询再执行子查询；C每执行一次父查询，子查询都要重新计算一次。B、D描述的是非关联（独立）子查询的特点，故不选。"}, {"no": 103, "origId": 82, "type": "多选题", "question": "下列日期函数中，哪些是在MySQL数据库和M-Compatibility模式的GaussDB数据库下存在差异的？", "options": {"A": "CURTIME( )", "B": "DATE_SUB( )", "C": "DATE_ADD( )", "D": "CURRENT TIME( )"}, "answer": ["A", "D"], "explanation": "A CURTIME()与D CURRENT_TIME()在MySQL与M-Compatibility模式GaussDB下行为存在差异；B DATE_SUB、C DATE_ADD二者兼容一致，故仅A、D入选。"}, {"no": 104, "origId": 83, "type": "多选题", "question": "下列选项中，哪些是M-Compatibility兼容模式下受GUC参数控制的同名函数？", "options": {"A": "position", "B": "format", "C": "regexp_replace", "D": "encode"}, "answer": ["A", "B"], "explanation": "A position与B format在M-Compatibility兼容模式下由GUC参数控制同名函数行为；C regexp_replace、D encode不在此GUC控制范围内，故选A、B。"}, {"no": 105, "origId": 84, "type": "多选题", "question": "下列选项中，哪些是动态数据脱敏的特性约束？", "options": {"A": "仅支持对只包含COLUMN属性的资源标签做脱敏", "B": "仅支持对SELECT直接查询到的数据进行脱敏", "C": "动态数据脱敏的UDF函数仅支持使用SECURITYINVOKER函数", "D": "仅支持对普通表且为永久表的列进行数据脱敏"}, "answer": ["A", "B", "D"], "explanation": "A仅支持含COLUMN属性的资源标签脱敏；B仅支持SELECT直接查询数据脱敏；D仅支持普通永久表列脱敏。C称UDF仅支持SECURITYINVOKER错误（实际不支持该类型），故不选。"}, {"no": 106, "origId": 85, "type": "多选题", "question": "下列选项中，哪些是数据库集群高可用的关键特征?多选题", "options": {"A": "服务连续性", "B": "故障自动检测", "C": "数据一致性保障", "D": "自动故障转移"}, "answer": ["A", "B", "C", "D"], "explanation": "A服务连续性、B故障自动检测、C数据一致性保障、D自动故障转移均为数据库集群高可用的关键特征，故四项全选。"}, {"no": 107, "origId": 86, "type": "多选题", "question": "下列选项中，哪些属于GaussDB数据库的静态内存？", "options": {"A": "WAL buffers", "B": "Temp buffers", "C": "Shared buffers", "D": "Global plan cache"}, "answer": ["A", "C"], "explanation": "静态内存主要包括A WAL buffers（缓存WAL日志）与C Shared buffers（缓存数据页面），进程运行基本不变；B Temp buffers、D Global plan cache属动态内存，故选A、C。"}, {"no": 108, "origId": 87, "type": "多选题", "question": "下列选项中，哪些选项是GaussDB数据库支持的认证方式?多选题", "options": {"A": "SSL加密", "B": "基于主机的认证", "C": "基于客户端的认证", "D": "口令认证"}, "answer": ["A", "B", "D"], "explanation": "GaussDB支持的认证方式包括A SSL加密、B基于主机的认证、D口令认证等；C\"基于客户端的认证\"并非GaussDB标准认证方式（GaussDB采用基于主机的认证、SSL、口令等，而非\"客户端认证\"这一表述），故不选C，答案为ABD。"}, {"no": 109, "origId": 88, "type": "多选题", "question": "下列针对系统权限和对象权限的描述中，正确的是哪几个选项？", "options": {"A": "系统权限可以通过角色被继承", "B": "对象权限可以通过角色被继承", "C": "针对不同的数据库对象有不同的系统权限", "D": "针对不同的数据库对象有不同的对象权限"}, "answer": ["B", "D"], "explanation": "正确项为B、D：B 对象权限可以通过角色被继承；D 针对不同的数据库对象有不同的对象权限，二者均正确。A\"系统权限可以通过角色被继承\"在本题考查语境下不作为正确描述；C\"针对不同的数据库对象有不同的系统权限\"非正确表述。故答案为BD。"}, {"no": 110, "origId": 89, "type": "多选题", "question": "由于JDBC会PrepareStatement中的sql语句进行缓存，可能导致内存膨胀，如果JVM内存较小，建议调整哪些参数？", "options": {"A": "preparedStatementCacheTransactions", "B": "preparedStatementCacheQueries", "C": "preparedStatementCacheSizeInB", "D": "preparedStatementCacheSqls"}, "answer": ["B", "C"], "explanation": "JDBC会对PreparedStatement的SQL进行缓存，可能导致内存膨胀；JVM内存较小时，建议调整 B preparedStatementCacheQueries（控制缓存的查询数量）与 C preparedStatementCacheSizeInB（控制缓存占用内存上限；注：教材对应参数为 preparedStatementCacheSizeMiB，单位 MiB）以缓解膨胀。A preparedStatementCacheTransactions、D preparedStatementCacheSqls 均非缓解内存膨胀的推荐参数，故不选。答案为 BC。"}, {"no": 111, "origId": 90, "type": "多选题", "question": "游标的哪些属性在GaussDB数据库中访问同一个内部变量，事务和匿名块不支持多个游标同时访问？", "options": {"A": "%NOTFOUND", "B": "%FOUND", "C": "%ROWCOUNT", "D": "%ISOPEN"}, "answer": ["A", "B", "C"], "explanation": "A %NOTFOUND、B %FOUND、C %ROWCOUNT在事务和匿名块中访问同一内部变量，不支持多游标同时访问；D %ISOPEN不在该限制列表，故仅A、B、C正确。"}, {"no": 112, "origId": 91, "type": "多选题", "question": "下列关于动态数据脱敏的说法中，正确的是哪些选项？", "options": {"A": "普通用户有访问安全策略系统表和系统视图的权限", "B": "动态数据脱敏机制是一种通过定制化制定脱敏策略从而实现对隐私数据保护的一种技术", "C": "动态数据脱敏仅支持对SELECT查到的数据进行脱敏", "D": "当管理员指定待脱敏对象和定制数据脱敏策略后，会限制非授权用户对隐私数据的访问"}, "answer": ["B", "C", "D"], "explanation": "B动态脱敏是定制化策略保护隐私的技术；C仅对SELECT查询数据脱敏；D管理员指定对象与策略限制非授权访问。A称普通用户可访问安全策略系统表视图错误（实际无权限），故不选。"}, {"no": 113, "origId": 92, "type": "多选题", "question": "下列关于物理迁移的描述中，正确的选项有哪些？", "options": {"A": "可以通过备份和恢复机制保证数据的一致性和完整", "B": "物理迁移可以直接复制数据文件，避免了复杂的数据转换和还原过程", "C": "物理迁移可以在不停机的情况下进行，减少了对业务的影响。", "D": "物理迁移支持多种数据格式和迁移工具，可以根据实际需求选择最适合的迁移方式"}, "answer": ["A", "B", "C", "D"], "explanation": "物理迁移是指通过复制数据文件等物理方式进行数据搬迁：A 可借助备份与恢复机制保证数据一致性与完整；B 直接复制数据文件，避免复杂的数据转换与还原过程；C 可在不停机（或低影响）情况下进行，减少对业务的影响；D 支持多种数据格式与迁移工具，可按实际需求选择最适合的迁移方式。以上四项均为物理迁移的正确描述，故答案为ABCD。"}, {"no": 114, "origId": 93, "type": "多选题", "question": "下列关于系统视图ADM_SCHEDULER_JOBS的描述中，正确的是哪些选项？", "options": {"A": "存在于PGCATALOG模式下", "B": "存在于SYS模式下", "C": "存储关于数据库下的所有DBE_SCHEDULER定时", "D": "普通用户可以访问此系统视图"}, "answer": ["A", "B", "C"], "explanation": "ADM_SCHEDULER_JOBS是GaussDB的系统视图，用于管理定时任务调度信息。A正确——该视图同时存在于PG_CATALOG模式（PG兼容视图）和SYS模式下；B正确——在SYS模式下可访问；C正确——其存储关于数据库下所有DBE_SCHEDULER定时任务的相关信息；D错误——该系统视图仅管理员和特定角色可访问，普通用户无权直接查看。故选A、B、C。"}, {"no": 115, "origId": 94, "type": "多选题", "question": "下列关于游标的execute方法的描述中，正确的是哪几个选项？", "options": {"A": "psycopg2模块支持% s作为占位符", "B": "query关键字为变量列表", "C": "vars_list关键字为待执行的sql语句", "D": "执行给定的SQL语句，能够执行被参数化的SQL语句"}, "answer": ["A", "D"], "explanation": "A psycopg2模块支持使用 %s 作为占位符（execute 执行参数化 SQL 时以 %s 占位），描述正确；D 游标的 execute 方法用于执行给定的 SQL 语句，且能够执行被参数化的 SQL 语句，描述正确。B 中 query 关键字应为待执行的 SQL 语句而非变量列表；C 中 vars_list 应为变量列表而非 SQL 语句，二者表述相反，故不选。答案为AD。"}, {"no": 116, "origId": 95, "type": "多选题", "question": "下列聚合函数中，哪些是MySQL数据库和M-Compatibility模式的GaussDB数据库存在差异的？", "options": {"A": "SUM( )", "B": "MAX( )", "C": "COUNT( )", "D": "MIN( )"}, "answer": ["A", "B", "C", "D"], "explanation": "SUM、MAX、COUNT、MIN在MySQL与M-Compatibility模式GaussDB下均存在行为差异，故A、B、C、D四项全选。"}, {"no": 117, "origId": 96, "type": "多选题", "question": "下列哪些高级包提供了定时任务管理的接口?", "options": {"A": "PKG_SERVICE", "B": "DBE_TASKB", "C": "PG_CATALOG", "D": "PKG_CATALOG"}, "answer": ["A", "B"], "explanation": "PKG_SERVICE与DBE_TASK均提供定时任务（JOB）管理接口，如JOB_SUBMIT/ID_SUBMIT/CANCEL等；PG_CATALOG为系统目录模式，PKG_CATALOG非任务包。"}, {"no": 118, "origId": 97, "type": "多选题", "question": "逻辑迁移是一种将源数据库中的数据和结构转换选为目标数据库可识别格式的迁移方式。其优点有哪些?", "options": {"A": "恢复速度快", "B": "灵活性高", "C": "可跨平台使用", "D": "易于维护和管理"}, "answer": ["A", "B", "C", "D"], "explanation": "逻辑迁移优点包括灵活性高（可选对象）、恢复速度快（直接导入文件）、可跨平台使用（格式通用）及易于维护和管理（备份文件可读）。"}, {"no": 119, "origId": 98, "type": "多选题", "question": "哪些工具适用于数据库元数据导入/导出的场景?", "options": {"A": "gs_restore", "B": "gs_dump", "C": "GDS", "D": "Copy"}, "answer": ["A", "B"], "explanation": "gs_dump可导出库/表的结构与数据（含元数据），gs_restore负责导入还原；GDS与COPY面向数据文件批量导入导出，非元数据场景。"}, {"no": 120, "origId": 99, "type": "多选题", "question": "哪些用户有权限通过高级包接口remove_change、next_data、what、interval删除或修改JobB的参数信息?", "options": {"A": "该JOB的创建用户", "B": "安全管理员", "C": "系统管理员", "D": "运维管理员"}, "answer": ["A", "C"], "explanation": "JOB权限控制规定：仅该JOB的创建用户或系统管理员（DBA）可通过接口删除/修改JOB参数；安全管理员、运维管理员无此权限。"}, {"no": 121, "origId": 100, "type": "多选题", "question": "系统权限又称用户属性，指系统规定用户使用数据库的权限，下列哪些属于系统权限?", "options": {"A": "CRFATEROLE", "B": "MONADMIN", "C": "LOGIN", "D": "CREATEDB"}, "answer": ["A", "B", "C", "D"], "explanation": "系统权限（用户属性）含CREATEROLE、MONADMIN、LOGIN、CREATEDB等，控制用户使用数据库的能力，均属系统级权限。"}, {"no": 122, "origId": 101, "type": "多选题", "question": "下列关于GaussDB分布式单机房企业版3节点的部署模式的特征描述，正确的是哪几个选项?", "options": {"A": "GaussDB负责对业务的读写请求进行负载均衡，根据业务压力动态扩容，且对业务透明", "B": "跨3AZ部署，对外提供3个CN节点IP", "C": "GaussDB服务内部实现CN和计算、数据节点的故障切换", "D": "业务做双AZ部署，通过CN节点IP连接GaussDB，进行数据读写操作"}, "answer": ["A", "B", "C", "D"], "explanation": "分布式单机房企业版3节点：跨3AZ部署对外提供3个CN IP；业务双AZ连接；GaussDB内部实现CN与数据节点故障切换，并对读写请求负载均衡且对业务透明。"}, {"no": 123, "origId": 102, "type": "多选题", "question": "关于ID_SUBMIT与SUBMIT语法的异同，下列说法正确的是哪几个选项?", "options": {"A": "IDSUBMIT最后一个参数是出参，表示系统自动生成的作业号", "B": "SUBMIT最后一个参数是出参、表示系统自动生成的作业号", "C": "ID_SUBMIT第一个参数是入参，即指定的作业号", "D": "SUBMIT第一个参数是入参，即指定的作业号"}, "answer": ["B", "C"], "explanation": "ID_SUBMIT与SUBMIT功能相同，但ID_SUBMIT第一个参数为入参（指定作业号），SUBMIT最后一个参数为出参（系统自动生成作业号）。"}, {"no": 124, "origId": 103, "type": "多选题", "question": "关于JDBC的关键特点和用法，下列说法正确的是哪几个选项?", "options": {"A": "JDBC提供了批处理功能，允许一次性执行多个SQL语句，从而提高数据库操作的效率", "B": "JDBC定义了一组异常类来处理数据库操作期间可能发生的各种异常情况，开发人员可以使用try-catch块来捕获和处理这些异常", "C": "JDBC支持事务管理可以通过JDBC API来启动、提交或回滚事务，确保数据库操作的一致性和完整性", "D": "使用JDBC，可以执行SQL查询、更新、删除等操作"}, "answer": ["A", "B", "C", "D"], "explanation": "JDBC支持批处理、异常捕获（try-catch）、事务管理及执行SQL查询/更新/删除，四项均为JDBC关键特性与用法。"}, {"no": 125, "origId": 104, "type": "多选题", "question": "关于NULL值显示的不同，下列说法正确的是哪几个选项?", "options": {"A": "MySQL会将NULL显示为空值", "B": "GaussDB将NULL值显示为\"NULL\"", "C": "GaussDB将NULL值显示为空值", "D": "MySQL会将NULL显示为\"NULL\""}, "answer": ["C", "D"], "explanation": "NULL值显示差异：MySQL会将NULL显示为字符串“NULL”；GaussDB将NULL值显示为空值，二者展现形式不同。故C（GaussDB显示空值）、D（MySQL显示为“NULL”）正确，A、B描述相反，错误。答案为CD。"}, {"no": 126, "origId": 105, "type": "多选题", "question": "按照迁移是否停止应用来分类，数据迁移分为冷迁移和热迁移。与冷迁移相比，热迁移的特点有哪些?", "options": {"A": "迁移过程相对比较复杂", "B": "业务应用无感知", "C": "对用户业务影响较小", "D": "不适用于实时在线业务"}, "answer": ["A", "B", "C"], "explanation": "热迁移在业务运行时进行，过程较复杂，但业务应用无感知、对用户影响小；冷迁移才是不适用于实时在线业务。"}, {"no": 127, "origId": 106, "type": "多选题", "question": "存储过程是SQL和PL/SQL的组合。下列选项中，哪些属于存储过程的优点？", "options": {"A": "存储过程能够使没有权限的用户在控制之下间接地存取数据库，从而确保数据的安全", "B": "由于存储过程是一个编译过的代码块，所以执行效率要比SQL语句高", "C": "存储过程使执行商业规则的代码可以从应用程序中移动到数据库。从而代码存储一次能够被多个程序使用", "D": "能降低网络的通信量，提高通信速率"}, "answer": ["A", "B", "C", "D"], "explanation": "存储过程是SQL和PL/SQL的组合，具有以下优点：A正确——存储过程可在权限控制下让无权限用户间接安全存取数据；B正确——预编译代码块执行效率高于普通SQL语句；C正确——将商业规则代码从应用层移至数据库端，一次编写多处复用；D正确——减少客户端与服务器间数据传输量，降低网络通信开销、提高速率。四项均为存储过程的优点，故全选。"}, {"no": 128, "origId": 107, "type": "多选题", "question": "一个JOB时，该JOB会和哪些对象绑定当创建定?", "options": {"A": "创建该JOB的用户", "B": "创建该JOB的数据库", "C": "创建该JOB的表", "D": "创建该JOB的模式"}, "answer": ["A", "B"], "explanation": "创建JOB时，该JOB会与创建它的数据库（dbname）和用户（log_user）绑定，仅绑定这两类对象，不绑定具体表或模式。"}, {"no": 129, "origId": 108, "type": "多选题", "question": "对SELECT语句检索数据进行排序，ORDER BY含多列时说法正确的是哪几个选项?", "options": {"A": "ORDER BY中排序的列必须包含在SELECT语句所检索的结果集的列中", "B": "所有声明表达式都相同，则按随机顺序返回", "C": "NULL值默认被是为最大最大值(升序时排最后、降序时排最前)", "D": "首先根据最左边的列排序，如果这一列的值相同则根据下一个表达式进行比较，依此类推"}, "answer": ["A", "B", "C", "D"], "explanation": "ORDER BY多列排序：A ORDER BY中排序的列必须包含在SELECT所检索的结果集中；B 所有声明表达式都相同时按随机顺序返回；C NULL视为最大值（升序排最后、降序排最前）；D 首先根据最左列排序，值相同再比较下一列，依次类推。故A、B、C、D四项全选。"}, {"no": 130, "origId": 109, "type": "多选题", "question": "对于可滚动的结果集，可调用定位方法来改变光标的位置。JDBC驱动程序提供了哪些获取结果集中光标所处位置的方法?", "options": {"A": "isFirst()", "B": "getRow()", "C": "isLast()", "D": "isBeforeFirst()"}, "answer": ["A", "B", "C", "D"], "explanation": "可滚动结果集提供isFirst()、isLast()、isBeforeFirst()判断位置及getRow()获取当前行号，均为定位方法。"}, {"no": 131, "origId": 110, "type": "多选题", "question": "高级包现有两套接口，第一套为基础接口，第二套是为了提高易用性做了二次封装的接口。下列哪些属于二次封装的接口?", "options": {"A": "DBE_RANDOM", "B": "PKG_SERVICE", "C": "PKG_UTIL", "D": "DBE_LOB"}, "answer": ["A", "D"], "explanation": "高级包现有两套接口：第一套为基础接口（PKG_SERVICE、PKG_UTIL），第二套为提高易用性做了二次封装的接口（推荐使用）。二次封装接口包括 DBE_LOB、DBE_RANDOM、DBE_SESSION、DBE_STATS 等。故本题选 A（DBE_RANDOM）和 D（DBE_LOB），二者均属二次封装接口；B（PKG_SERVICE）与 C（PKG_UTIL）属于基础接口。"}, {"no": 132, "origId": 111, "type": "多选题", "question": "关于比较操作符返回结果显示的不同，下列说法正确的是哪几个选项?", "options": {"A": "GaussDB返回1/0", "B": "MYSQL返回1/0", "C": "GaussDB返回t/f", "D": "MYSQL返回t/f"}, "answer": ["B", "C"], "explanation": "比较操作符返回值差异：MySQL 比较操作返回 1/0 表示真假；GaussDB 返回 t/f（true/false）表示真假。故 B（MYSQL返回1/0）与 C（GaussDB返回t/f）正确，A（GaussDB返回1/0）与 D（MYSQL返回t/f）错误。"}, {"no": 133, "origId": 112, "type": "多选题", "question": "关于事务默认隔离级别，下列说法正确的是哪些选项?", "options": {"A": "M-Compatibility 模式的GaussDB默认隔离级别为READ COMMITTED", "B": "MySQL默认隔离级别为REPEATABLE-READ", "C": "MySQL默认隔离级别为READ COMMITTED", "D": "M-Compatibility 模式的GaussDB默认隔离级别为REPEATABLE-READ"}, "answer": ["A", "B"], "explanation": "默认隔离级别：M-Compatibility模式为READ COMMITTED，MySQL为REPEATABLE-READ，故A、B正确，C、D错误。"}, {"no": 134, "origId": 113, "type": "多选题", "question": "关于索引在GaussDB 数据库和MySQL 数据库中的异同，下列说法正确的是哪几个选?", "options": {"A": "在MySQL中，INDEX 从属于一个TABLE", "B": "INDEX名在MySQL中要求在Schema内唯一", "C": "在GaussDB中，INDEX从属于一个Schema", "D": "INDEX名在MySQL中要求在一个表内唯一"}, "answer": ["A", "C", "D"], "explanation": "索引差异：MySQL中INDEX从属于表，索引名在表内唯一；GaussDB中INDEX从属于Schema，故B（Schema内唯一）错误。"}, {"no": 135, "origId": 114, "type": "多选题", "question": "关于用户和模式，在Oracle和GaussDB之间的选择差异，下列说法正确的是哪几个?", "options": {"A": "在GaussDB中，一个user 可以对应多个schema", "B": "在Oracle中user、schema强绑定，一个user对应一个schema", "C": "在GaussDB中，一个user 只对应一个schema", "D": "在Oracle中，一个user可以对应多个schema"}, "answer": ["A", "B"], "explanation": "Oracle中user与schema强绑定（1:1）；GaussDB中一个user可对应多个schema，user仅用于登录、schema做逻辑隔离。"}, {"no": 136, "origId": 115, "type": "多选题", "question": "行级访问控制策略不支持使用SECURITY INVOKER函数。对于已经使用了SECURITY INVOKER函数的策略，不允许对该FUNCTION进行哪些操作?", "options": {"A": "CREATE", "B": "ALTER", "C": "SELECT", "D": "DROP"}, "answer": ["A", "B", "D"], "explanation": "行级访问控制策略不支持SECURITY INVOKER函数；对已使用的此类函数，不允许对其执行CREATE、ALTER或DROP。"}, {"no": 137, "origId": 116, "type": "多选题", "question": "MySQL开启事务时(START TRANSACTION)，下列说法正确的是哪几个选项?", "options": {"A": "支持事务隔离级别", "B": "多个事务特性只支持逗号分隔", "C": "不支持设置隔离级别", "D": "不支持设置多次事务访问模式"}, "answer": ["B", "C", "D"], "explanation": "MySQL开启事务（START TRANSACTION）时：不支持设置隔离级别、不支持设置多次事务访问模式；多个事务特性只支持逗号分隔。故 B（逗号分隔）、C（不支持隔离级别）、D（不支持多次访问模式）正确；A（支持隔离级别）错误。答案为BCD。"}, {"no": 138, "origId": 117, "type": "多选题", "question": "ODBC日志主要包括哪几个类型?", "options": {"A": "gsqlODBC驱动端日志", "B": "gsqlODBC客户端日志", "C": "linuxODBC驱动端管理器日志", "D": "unixODBC驱动管理器日志"}, "answer": ["A", "D"], "explanation": "ODBC日志分两类：unixODBC驱动管理器日志（可用于追溯应用程序API的执行是否成功，对应D）与gsqlODBC驱动端日志（底层实现过程中的DFX日志，用来帮助定位问题，对应A）。故答案选A、D。"}, {"no": 139, "origId": 118, "type": "多选题", "question": "Oracle的SYSDATE函数在GaussDB中对应哪几个函数?", "options": {"A": "当前时间", "B": "当前时间戳", "C": "TIMESTAMP", "D": "当前日期"}, "answer": ["B", "D"], "explanation": "Oracle的SYSDATE在GaussDB对应CURRENT_TIMESTAMP（当前时间戳）或CURRENT_DATE（当前日期），取决于是否需要时间部分。"}, {"no": 140, "origId": 119, "type": "多选题", "question": "ORDERBY排序对NULL值处理的差异，下列说法正确的是哪几个选项?", "options": {"A": "MySQL 在排序时会将NULL值排序在前面", "B": "GaussDB可以通过NULLS FIRST设置NULL值排序顺序", "C": "GaussDB默认将NULL值默认排在最后", "D": "MySQL可以通过NULLS LAST设置 NULL值排序顺序"}, "answer": ["A", "B", "C"], "explanation": "NULL排序差异：MySQL将NULL排前面；GaussDB默认NULL排最后（视为最大值），且可用NULLS FIRST/LAST控制。MySQL不支持NULLS LAST。"}, {"no": 141, "origId": 120, "type": "多选题", "question": "socket is Not closed; Urgent packet Sent to backend successfully;造成以上报错信息的可能的原因是什么?", "options": {"A": "网络原因导致连接断开", "B": "读超时，内核执行慢sql超过指定时长", "C": "SQL查询语句执行失败", "D": "内核异常"}, "answer": ["A", "B", "D"], "explanation": "该报错原因：网络断连、读超时（慢SQL超时长）、内核异常。SQL执行失败本身不是连接断开的直接原因。"}, {"no": 142, "origId": 121, "type": "多选题", "question": "高级包现有两套接口，第一套为基础接口，第二套是为了提高易用性做了二次封装的接口。下列哪些属于基础接口?", "options": {"A": "PKG_UTIL", "B": "DBE_STATS", "C": "PKG_SERVICE", "D": "DBE_SESSION"}, "answer": ["A", "C"], "explanation": "高级包分两套接口：基础接口为 PKG_SERVICE、PKG_UTIL；二次封装（推荐）接口为 DBE_LOB、DBE_RANDOM、DBE_SESSION、DBE_STATS 等（DBE_*系列）。本题问属于基础接口的，故选 A（PKG_UTIL）、C（PKG_SERVICE）。"}, {"no": 143, "origId": 122, "type": "多选题", "question": "关键字PUBLIC表示该权限要赋予所有角色，包括以后创建的用户。下列哪些对象的权限会授予多选题PUBLIC?", "options": {"A": "函数的EXECUTE特权", "B": "数据库的CONNECT权限", "C": "CREATE TEMP TABLE权限", "D": "语言和数据类型的USAGE特权"}, "answer": ["A", "B", "C", "D"], "explanation": "PUBLIC默认被授予：数据库CONNECT、CREATE TEMP TABLE、函数EXECUTE及语言/数据类型USAGE特权。"}, {"no": 144, "origId": 123, "type": "多选题", "question": "关于GaussDB的部署模式，下列说法正确的是哪些选项?", "options": {"A": "支持分布式和集中式部署", "B": "数据库组件部署在同一节点上，可横向扩展", "C": "小规模业务适合集中式部署，能简化复杂度和成本", "D": "大规模业务适合分布式部署"}, "answer": ["A", "C", "D"], "explanation": "GaussDB支持分布式与集中式两种部署模式（A正确）；小规模业务适合集中式（简化复杂度与成本，C正确），大规模业务适合分布式（D正确）。B错误：组件部署在同一节点上属于集中式形态，集中式支持的是垂直扩容，而非横向扩展（横向水平扩容是分布式部署的特性）。故答案选A、C、D。"}, {"no": 145, "origId": 124, "type": "多选题", "question": "关于GaussDB数据库的登录校验机制，下列哪些选项是需要校验的内容?", "options": {"A": "检查连接数是否已达到上限", "B": "检查被认证用户是否存在或被锁定", "C": "检查客户端的IP地址是否合法", "D": "校验口令是否正确"}, "answer": ["A", "B", "C", "D"], "explanation": "登录校验含：连接数上限、用户存在/锁定、客户端IP合法性（gs_hba.conf）、口令正确性，四项均校验。"}, {"no": 146, "origId": 125, "type": "多选题", "question": "Database和Schema在MySQL数据库和GaussDB数据库中的异同，说法正确的是哪些选项?", "options": {"A": "在GaussDB中，一个Database下可以有多个Schema", "B": "在MySQL中，一个Database下可以有多个Schema", "C": "在GaussDB中Database和Schema是同义词", "D": "在MySQL中Database和Schema是同义词"}, "answer": ["A", "D"], "explanation": "MySQL中Database与Schema同义；GaussDB中一个Database可含多个Schema，二者非同义，故A、D正确。"}, {"no": 147, "origId": 126, "type": "多选题", "question": "GaussDB支持对下列哪些数据库对象定义行级访问控制策略?多选题", "options": {"A": "临时表", "B": "列存表", "C": "行存表", "D": "unlogged表"}, "answer": ["B", "C", "D"], "explanation": "行级访问控制策略支持对行存表、行存分区表、列存表、列存分区表、复制表、unlogged表、hash表定义；不支持对外表、临时表、视图定义。本题选项 B（列存表）、C（行存表）、D（unlogged表）正确，A（临时表）不支持。答案为BCD。"}, {"no": 148, "origId": 127, "type": "多选题", "question": "GOTO语句不支持跳转到哪些类型的语句中?", "options": {"A": "IF语句", "B": "CASE语句", "C": "LOOP语句", "D": "从一个IF子句跳转到另一个IF子句"}, "answer": ["A", "B", "C", "D"], "explanation": "GOTO只能向外跳转，不能跳入IF/CASE/LOOP语句内部，也不能在IF子句间互跳，故A、B、C、D均不支持。"}, {"no": 149, "origId": 128, "type": "多选题", "question": "gs_dump命令通过F参数指定导出文件的格式，其格式类型有哪几种?", "options": {"A": "p纯文本", "B": "c自定义归档", "C": "tar归档格式", "D": "d目录归档"}, "answer": ["A", "B", "C", "D"], "explanation": "gs_dump -F支持p（纯文本）、c（自定义归档）、t（tar归档）、d（目录归档）四种格式。"}, {"no": 150, "origId": 129, "type": "多选题", "question": "JDBC处理结果集时，resultSetConcurrent表示结果集的并发，主要包括哪几种类型", "options": {"A": "ResultSet.CONCUR WRITE ONLY", "B": "ResultSet.CONCUR READ ONLY", "C": "ResultSet.CONCUR UPDATEABLE", "D": "ResultSet.CONCUR DELETEABLE"}, "answer": ["B", "C"], "explanation": "JDBC结果集并发类型：CONCUR_READ_ONLY（只读）与CONCUR_UPDATABLE（可更新），无WRITE_ONLY/DELETEABLE。"}, {"no": 151, "origId": 130, "type": "多选题", "question": "JDBC驱动程序在结果集中定位时，关于ResultSet对象的说法正确的是哪几个选项?", "options": {"A": "最初，光标被置于第一行之前，next方法将光标移动到下一行", "B": "在ResultSet对象没有下一行时返回true", "C": "可以在while循环中使用它来迭代结果集", "D": "但对于可滚动的结果集，JDBC驱动程序提供更多的定位方法，使ResultSet指向特定的行"}, "answer": ["A", "C", "D"], "explanation": "ResultSet初始光标在第一行前，next()移到下一行并在无下一行时返回false；可滚动集还有更多定位方法。B错误。"}, {"no": 152, "origId": 131, "type": "多选题", "question": "JDBC提供了下列哪几种接口，用于创建数据库?", "options": {"A": "DriverManager.getConnection (String url, Attribute info)", "B": "DriverManager.getConnection (String url, String user, String password)", "C": "DriverManager.getConnection (String url, Properties info)", "D": "DriverManager.getConnection (String url)"}, "answer": ["B", "C", "D"], "explanation": "DriverManager.getConnection重载：getConnection(url)、getConnection(url,user,password)、getConnection(url,Properties)。无Attribute info签名。"}, {"no": 153, "origId": 132, "type": "多选题", "question": "LIMIT 20 OFFSET5以上子句与下列选项中的哪些子句是等效的?", "options": {"A": "OFFSET 5 LIMIT 20A", "B": "OFFSET 5, 20", "C": "LIMIT 5,20", "D": "LIMIT 5 OFFSET 20"}, "answer": ["A", "C"], "explanation": "GaussDB兼容MySQL风格：LIMIT 5,20 与 LIMIT 20 OFFSET 5、OFFSET 5 LIMIT 20 三者等效（逗号前为偏移量、后为行数，即偏移5、取20行）。故 A（OFFSET 5 LIMIT 20）、C（LIMIT 5,20）正确；B（OFFSET 5, 20）与 D（LIMIT 5 OFFSET 20，偏移变20）均不正确。答案为AC。"}, {"no": 154, "origId": 133, "type": "多选题", "question": "cm_ctl在工具使用时，有哪些约束?", "options": {"A": "cm_ctl日志文件无法写入时，会将日志信息在终端屏幕输出", "B": "灾备集群下使用switchover命令无法生效", "C": "一主一备logger集群finishredo命令无法生效", "D": "灾备集群下使用build命令无法生效"}, "answer": ["A", "B", "C", "D"], "explanation": "cm_ctl约束：日志无法写入时屏幕输出；灾备集群下build、switchover不生效；一主一备一logger集群finishredo不生效。四项均对。"}, {"no": 155, "origId": 134, "type": "多选题", "question": "CMS支持哪几种选主模式?", "options": {"A": "cn模式", "B": "dcc模式", "C": "etcd模式", "D": "cm模式"}, "answer": ["B", "C"], "explanation": "CMS选主支持etcd模式（依赖etcd分布式锁）与dcc模式（基于DCF），无cn模式与cm模式。"}, {"no": 156, "origId": 135, "type": "多选题", "question": "GaussDB支持对下列哪些数据库对象定义行级访问控制策略?", "options": {"A": "临时表", "B": "列存表", "C": "行存表", "D": "unlogged表"}, "answer": ["B", "C", "D"], "explanation": "行级访问控制策略支持对行存表、列存表、unlogged表等对象定义，不支持对外表、临时表、视图定义。本题 B（列存表）、C（行存表）、D（unlogged表）正确，A（临时表）不支持。答案为BCD。"}, {"no": 157, "origId": 200, "type": "多选题", "question": "对于防篡改账本的特性约束，下列说法正确的是哪些选项？", "options": {"A": "不允许修改防篡改用户表的结构", "B": "不允许将防篡改用户表切换到普通的Schema中", "C": "不允许truncate 防篡改相关表", "D": "不允许将非防篡改表切换到防篡改Schema中"}, "answer": ["A", "B", "C", "D"], "explanation": "A不允许改防篡改用户表结构；B不允许切换到普通Schema；C不允许truncate相关表；D不允许非防篡改表切入防篡改Schema。四项均为特性约束，全选。"}, {"no": 158, "origId": 232, "type": "多选题", "question": "JDBC处理结果集时,resultSetType:表示结果集的类型,主要包括哪几种类型?", "options": {"A": "ResultSet.TYPE_SCROLL_INSENSITIVE", "B": "ResultSet.TYPE_FORWARD_ONLY", "C": "ResultSet.TYPE_READ_ONLY", "D": "ResultSet.TYPE_SCROLL_SENSITIVE"}, "answer": ["A", "B", "D"], "explanation": "A TYPE_SCROLL_INSENSITIVE、B TYPE_FORWARD_ONLY、D TYPE_SCROLL_SENSITIVE均为ResultSet结果集类型；C TYPE_READ_ONLY属并发模式而非类型，故不选。"}, {"no": 159, "origId": 266, "type": "多选题", "question": "相比于Astore存储引擎，Ustore存储引擎有哪些特点？", "options": {"A": "DML操作开销低", "B": "新、老版本记录分离存储", "C": "频繁更新存储空间，膨胀较小", "D": "适合插入删除多、更新少的场景"}, "answer": ["B", "C"], "explanation": "Ustore相比Astore的特点：新、老版本记录分离存储（B正确）；频繁更新时存储空间膨胀较小（C正确）。但 Ustore 的 DML 操作开销高（老版本清理开销低，A说“低”错误）；Ustore 适合频繁更新场景，而非插入删除多（D错误）。故答案选B、C。"}, {"no": 160, "origId": 267, "type": "多选题", "question": "关于分布式事务的强一致性，下列说法正确的是哪些选项？", "options": {"A": "两阶段提交保证写的原子性", "B": "两阶段提交对用户透明", "C": "读操作如果只涉及一个节点，无需使用两阶段提交", "D": "GTM提供全局CSN保证读的强一致"}, "answer": ["A", "B", "D"], "explanation": "分布式事务强一致：两阶段提交保证写的原子性（A正确）且对用户透明（B正确）；写操作只涉及一个节点时无需使用两阶段提交（注意：教材限定的是“写操作”，并非读操作）；GTM提供全局CSN保证读的强一致（D正确）。C将“无需2PC”说成“读操作”，与教材限定“写操作”不符，故不选。答案为A、B、D。"}, {"no": 161, "origId": 268, "type": "多选题", "question": "下列关于子查询必须遵守的规则中，正确是哪几个选项？", "options": {"A": "子查询必须用括号括起来。", "B": "子查询在SELECT子句中只能有一个列，除非在主查询中有多列，与子查询的所选列进行比较。", "C": "子查询返回多于一行，只能与多值运算符一起使用，如IN运算符。", "D": "BETWEEN运算符可以与子查询一起使用，但是，BETWEEN只能在子查询外部使用。"}, "answer": ["A", "B", "C"], "explanation": "子查询规则：必须用括号括起、SELECT子查询只能一列(除非主查询多列)、返回多行只能配合多值运算符；BETWEEN不能与子查询一起使用，故D错。"}, {"no": 162, "origId": 269, "type": "多选题", "question": "下列关于全密态数据库的说法正确的是哪些选项？", "options": {"A": "不支持不同数据类型之间的隐式转换", "B": "不支持不同数据类型密文间的集合操作", "C": "不支持对加密列建btree索引", "D": "不支持加密列为数组"}, "answer": ["A", "B", "D"], "explanation": "全密态数据库约束：不支持不同数据类型之间的隐式转换（A正确）；不支持不同数据类型密文间的集合操作（B正确）；不支持加密列为数组（D正确）。关于索引：教材明确仅支持对加密列建 btree 索引及 ubtree 索引，故 C“不支持对加密列建btree索引”错误，不选。答案为A、B、D。"}, {"no": 163, "origId": 270, "type": "多选题", "question": "下列选项中，哪些选项是条件表达式？", "options": {"A": "DECODE表达式", "B": "IF表达式", "C": "COALESCE表达式", "D": "NULLIF表达式"}, "answer": ["A", "C", "D"], "explanation": "GaussDB条件表达式主要包括：CASE表达式、DECODE表达式、COALESCE表达式、NULLIF表达式、GREATEST/LEAST表达式、NVL表达式。IF 并不在条件表达式清单中（B不选）。故答案选 A（DECODE）、C（COALESCE）、D（NULLIF）。"}, {"no": 164, "origId": 271, "type": "多选题", "question": "GaussDB节点扩容的规格约束有哪些？", "options": {"A": "扩容的节点仅包含DN，不含有其他组件。", "B": "数据重分布过程中老DN占用读写IO。", "C": "数据重分布过程中对表做全表扫描。", "D": "存在故障节点的实例不允许扩容。"}, "answer": ["B", "C", "D"], "explanation": "节点扩容规格约束：扩容的节点仅包含 CN、DN，不含有其他组件（A“仅包含DN”错误）；数据重分布过程中老DN占用读写IO（B正确）、需对表做全表扫描（C正确）；存在故障节点的实例不允许扩容（D正确）。答案为B、C、D。"}, {"no": 165, "origId": 272, "type": "多选题", "question": "下列关于触发器的描述，正确的是哪些选项？", "options": {"A": "触发器将与指定的表或视图关联，并在特定条件下执行指定的函数。", "B": "可以跟踪数据库内的操作，允许未经许可的更新和变化。", "C": "可以联级运算。", "D": "可以强化约束，维护数据的完整性和一致性。"}, "answer": ["A", "C", "D"], "explanation": "触发器与表关联、可级联运算、可强化约束维护完整性；B称'允许未经许可的更新'错误，触发器是加强约束而非放宽，故选ACD。"}, {"no": 166, "origId": 273, "type": "多选题", "question": "GaussDB客户端接入认证支持哪几种方式？", "options": {"A": "基于主机的认证", "B": "口令认证", "C": "透明加密认证", "D": "SSL加密"}, "answer": ["A", "B", "D"], "explanation": "客户端接入认证三种方式：基于主机的认证、口令认证、SSL加密；透明加密是数据存储加密而非客户端接入认证，故C不选。"}, {"no": 167, "origId": 274, "type": "多选题", "question": "下列日期函数中，哪些是GaussDB和MySQL完全兼容，不存在差异的？", "options": {"A": "CURTIME(  )", "B": "DATE_SUB(  )", "C": "DATE_ADD(  )", "D": "CURRENT_TIME(  )"}, "answer": ["B", "C"], "explanation": "DATE_ADD/DATE_SUB与MySQL完全兼容(无差异)；CURTIME/CURRENT_TIME存在兼容差异，故完全兼容的选DATE_SUB、DATE_ADD。"}, {"no": 168, "origId": 275, "type": "多选题", "question": "下列字符串函数中，哪些是GaussDB和MySQL兼容但存在差异的？", "options": {"A": "SUBSTRING(str, pos, len)", "B": "REPLACE(str, from_str, to_str)", "C": "REVERSE(  )", "D": "LOWER(  )"}, "answer": ["A", "B"], "explanation": "SUBSTRING与REPLACE与MySQL兼容但存在差异；REVERSE、LOWER完全兼容无差异，故存在差异的选SUBSTRING、REPLACE。"}, {"no": 169, "origId": 276, "type": "多选题", "question": "以下哪些对象的权限会被授予PUBLIC？", "options": {"A": "数据库的CONNECT权限", "B": "普通表的SELECT权限", "C": "CREATE TEMP TABLE权限", "D": "函数的EXECUTE特权"}, "answer": ["A", "C", "D"], "explanation": "默认授予PUBLIC的权限含：数据库CONNECT、CREATE TEMP TABLE、函数EXECUTE特权、语言/类型USAGE；普通表SELECT不授予，故不选B。"}, {"no": 170, "origId": 277, "type": "多选题", "question": "关于GaussDB和oracle在基本元素和操作符上的差异，下列说法正确的是哪些选项？", "options": {"A": "Oracle的BINARY_DOUBLE是64位浮点数，GaussDB使用REAL代替。", "B": "Oracle的VARCHAR2是可变长度字符串，GaussDB可以使用VARCHAR代替。", "C": "Oracle的TIMESTAMP WITH TIME ZONE存储带时区的时间戳，GaussDB可以使用TIMESTAMPTZ代替。", "D": "Oracle的SUBSTR函数在GaussDB中对应为SUBSTRING。"}, "answer": ["B", "C", "D"], "explanation": "Oracle差异映射：VARCHAR2→VARCHAR、TIMESTAMP WITH TIME ZONE→TIMESTAMPTZ、SUBSTR→SUBSTRING均正确；BINARY_DOUBLE应映射DOUBLE PRECISION而非REAL，故A错。"}, {"no": 171, "origId": 285, "type": "多选题", "question": "对SELECT语句检索到的数据进行升序或降序排序。对于ORDER BY表达式中包含多列的情况，下列说法正确的是哪些选项？", "options": {"A": "ORDER BY中排序的列必须包括在SELECT语句所检索的结果集的列中", "B": "如果对于所有声明的表达式都相同，则按随机顺序返回。", "C": "NULL值默认被排在最后(降序时排在最前)。", "D": "首先根据最左边的列进行排序，如果这一列的值相同，则根据下一个表达式进行比较，依此类推。"}, "answer": ["A", "B", "C", "D"], "explanation": "ORDER BY 多列排序：A ORDER BY 中排序的列必须包括在 SELECT 检索结果集的列中，正确；B 若所有声明的表达式都相同，则按随机顺序返回，正确；C NULL 值默认排在最前/最后（升序排最后、降序排最前），正确；D 首先根据最左边的列排序，值相同再比较下一列，正确。故 A、B、C、D 四项全选。"}, {"no": 172, "origId": 286, "type": "多选题", "question": "下列关于游标的描述中，正确的是哪几个选项？", "options": {"A": "游标所有命令都在数据库会话的上下文中执行", "B": "从相同数据库实例的连接创建的游标是孤立的", "C": "cursor由connection.cursor( )方法创建", "D": "游标在整个生命周期内都绑定到对应的数据库实例的连接"}, "answer": ["A", "C", "D"], "explanation": "游标所有命令都在数据库会话上下文中执行；cursor由connection.cursor()方法创建；游标生命周期内绑定到创建它的数据库连接，故A、C、D正确。B错误：从同一数据库实例不同连接创建的游标并非\"孤立\"，而是各自绑定到各自的连接，并非相互隔离的实例级对象。"}, {"no": 173, "origId": 136, "type": "判断题", "question": "DCC是自研分布式配置中心组件，底层基于DCF分布式共识框架实现，不支持KV存储。具有高可用能力,cm-server可在dcc模式下实现自选主", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "错误。DCC 是基于 DCF 的自研分布式配置中心组件，支持 KV 存储；具有高可用能力，cm-server 可在 dcc 模式下实现自选主。题干称'不支持 KV 存储'与事实不符，故该描述错误，选 B（错误）。"}, {"no": 174, "origId": 137, "type": "判断题", "question": "MySQL的ON DUPLICATE KEY UPDATE子句中的VALUES( )不支持表名，列名格式，GaussDB支持。", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "错误。GaussDB的ON DUPLICATE KEY UPDATE子句中VALUES()不支持\"表名.列名\"格式，而MySQL支持该格式。"}, {"no": 175, "origId": 138, "type": "判断题", "question": "unixODBC驱动管理器日志，是底层实现过程中的一些DFX日志，用来帮助定位问题", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "错误。ODBC日志中，unixODBC驱动管理器日志用于追溯应用程序API的执行是否成功；而底层实现过程中的DFX日志属于 gsqlODBC 驱动端日志，用来帮助定位问题。题干把两者归属写反，故选B（错误）。"}, {"no": 176, "origId": 139, "type": "判断题", "question": "WalWriter预扩线程分离是将wal文件预扩操作从wal-writer线程分离出到wal-init线程中，逻辑上将原判断题有的xextend-inset串行机制进行流水线化并行化处理，降低关键路径上的总体时延，提升性能", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "正确。WalWriter预扩线程分离将WAL预扩操作从walwriter移到wal-init线程，流水线并行化降低关键路径时延、提升性能。"}, {"no": 177, "origId": 140, "type": "判断题", "question": "传统审计通过GUC参数配置需要对数据库的哪些操作进行审计，并提供SQL函数接口以供系统管理员查询/删除审计记录", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "错误。传统审计通过 GUC 参数配置需审计的操作，并提供 SQL 函数接口供查询/删除审计记录，但执行该类查询/删除操作的权限属于审计管理员（AUDIT ADMIN），而非系统管理员。题干称'供系统管理员查询/删除审计记录'与教材不符，故该描述错误，选 B（错误）。"}, {"no": 178, "origId": 141, "type": "判断题", "question": "在GaussDB的组件中，CM-server的主要功能是根据CMAgent上报的实例状态判定当前状态是否正常,是否需要修复，并下发指令给CMAgent执行仲裁结果", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "正确。CM Server根据CM Agent上报的实例状态判定是否正常、是否需修复，并下发指令给CM Agent执行仲裁结果。"}, {"no": 179, "origId": 142, "type": "判断题", "question": "在分布式环境下，使用summit/id_submit创建一个新job后，该job从属于当前coordinator，其他coordinator不会调度和执行该job，如果出现coordinator节点故障，无法保证job正常执行", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "正确。分布式下submit/id_submit创建的job从属于当前CN，其他CN不调度；该CN故障则无法保证job正常执行。"}, {"no": 180, "origId": 143, "type": "判断题", "question": "GTM-Lite技术可以通过CSN提交序列号进行可见性，同时需要遍历列表", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "错误。GTM-Lite通过CSN提交序列号实现可见性判定，无需遍历活跃事务列表，从而降低开销。"}, {"no": 181, "origId": 144, "type": "判断题", "question": "对于GaussDB单AZ的部署场景,即使超过3个副本数,受到AZ的可靠性限制,整个系统的可靠性也不会有提升", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。单AZ内所有副本同处一个可用区，AZ级故障会同时中断全部副本，仅增加副本数无法提升AZ级的整体可靠性。"}, {"no": 182, "origId": 145, "type": "判断题", "question": "与物理恢复和逻辑恢复相比,闪回恢复是一种高效、可靠、精确的数据库备份和恢复技术,它通过恢复操作使得数据库可以回溯到某个历史状态,而不需要还原整个数据库", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。闪回基于MVCC回退到历史状态，无需还原整库即可定点恢复，相比物理/逻辑恢复更高效、可靠且精确。"}, {"no": 183, "origId": 146, "type": "判断题", "question": "DN的同步复制是,当客户端向主机发起连接请求,并提交数据库增、删、查、改等事务的时候,主机将记录日志发送给备机,并立即向客户端返回成功消息", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。DN同步复制需备机确认收到并写盘日志后，主机才向客户端返回提交成功，并非发送日志后立即返回。"}, {"no": 184, "origId": 147, "type": "判断题", "question": "DN重建命令(cm_ctl build)无需确认主机、备机的双机连接信息", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。cm_ctl build重建备机时必须先确认主备双机连接信息与状态正常，否则无法正确拉起并同步备DN。"}, {"no": 185, "origId": 148, "type": "判断题", "question": "ETCD是一种开源分布式键值库,全局事务ID依赖ETCD存储,Sequence不依赖ETCD存储", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。教材明确全局事务ID与Sequence均依赖ETCD存储，而非Sequence不依赖ETCD，故该表述不成立。"}, {"no": 186, "origId": 149, "type": "判断题", "question": "GaussDB安装后,有一套默认的运行参数,为了使GaussDB与业务的配合度更高,用户需要根据业务场景和数据量的大小进行参数调整", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。GaussDB安装后仅有默认参数，需结合业务场景与数据量调整运行参数，以提升数据库与业务的匹配度。"}, {"no": 187, "origId": 150, "type": "判断题", "question": "GaussDB的case_when分支语句一旦满足了某一个WHEN,则这一条数据就会执行,同时再考虑其他CASE", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。CASE WHEN自上而下匹配，一旦某WHEN条件满足即执行对应分支并退出，不会再去判断其余CASE分支。"}, {"no": 188, "origId": 151, "type": "判断题", "question": "GaussDB的口令认证包括远程连接的加密口令认证和本地连接的加密口令认证", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。口令认证包含远程连接的加密口令认证和本地连接的非加密口令认证，本地连接并非加密认证方式。"}, {"no": 189, "origId": 152, "type": "判断题", "question": "在数据库中,sql_compatibility参数只能是确定的一个值,要么始终设置为A,要么始终设置为B,请勿任意改动,否则会导致数据库行为不一致", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。sql_compatibility设定库兼容模式（如A/B），创建后不应随意改动，否则将导致数据库行为不一致。"}, {"no": 190, "origId": 153, "type": "判断题", "question": "主DN未发生故障时,备DN完成switchover不需要与主DN之间交互就能完成倒换", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。主DN正常时备DN执行switchover仍需与主DN交互协商完成角色倒换，不能脱离主机独立完成。"}, {"no": 191, "origId": 154, "type": "判断题", "question": "在存储过程内修改表数据后,开启与该表相关的游标,并在rollback后继续FETCH游标内的数据,会产生报错", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。存储过程内修改并开启相关表游标后，rollback会使游标失效，继续FETCH游标数据将产生报错。"}, {"no": 192, "origId": 155, "type": "判断题", "question": "BETWEEN运算符不能与子查询一起使用,但是BETWEEN可在子查询外部使用", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "错误。教材明确：BETWEEN运算符不能与子查询一起使用，但是 BETWEEN 可在子查询内部使用。题干称“可在子查询外部使用”与教材相反，故选B（错误）。"}, {"no": 193, "origId": 156, "type": "判断题", "question": "BETWEEN运算符不能与子查询一起使用,但是BETWEEN可在子查询外部使用", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "错误。教材明确：BETWEEN运算符不能与子查询一起使用，但是 BETWEEN 可在子查询内部使用。题干称“可在子查询外部使用”与教材相反，故选B（错误）。"}, {"no": 194, "origId": 157, "type": "判断题", "question": "CM Server自仲裁,节点号小的CM Server监听连接端口;节点号大的CM Server发起连接请求", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。CM Server自仲裁时节点号小的CM Server监听连接端口，节点号大的CM Server主动发起连接请求。"}, {"no": 195, "origId": 158, "type": "判断题", "question": "CMS选主的etcd模式,etcd进程独立运行态,多个cms依据节点ID计算出抢主的时机,往etcd的特定key写入本节点ID。实例ID越大、优先级越高,因此优先选ID比较小的节点为主", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。etcd选主模式下实例ID越小优先级越高，优先选ID小的节点为主，题干“ID越大优先级越高”与事实相反。"}, {"no": 196, "origId": 159, "type": "判断题", "question": "cursor.fetchone()方法获取所有查询结果(剩余行),返回一个列表,空行时则返回空列表", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。cursor.fetchone()仅获取下一行单条记录，获取全部剩余行应使用fetchall()，空结果返回None而非空列表。"}, {"no": 197, "origId": 160, "type": "判断题", "question": "DBE-RANDOM高级包的功能主要是用于生成和控制随机数。通过DBE_RANDOM.GET-VALUE接口,可以设置随机数生成器的种子", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。DBE_RANDOM中通过SEED接口设置随机数生成器种子，GET_VALUE仅用于获取随机值，不能设置种子。"}, {"no": 198, "origId": 161, "type": "判断题", "question": "如果当前数据库是该JOB创建所属的数据库,那么连接到当前数据库上可以通过高级包接口cancel、update、next_data、content、interval删除或修改JOB的参数信息", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。连接到JOB创建所属数据库，即可通过DBE_JOB等高级包接口cancel、update等对本库JOB参数增删改。"}, {"no": 199, "origId": 162, "type": "判断题", "question": "实例扩容过程中会有锁表操作,可能会阻塞业务属于高危操作,存在故障节点的实例不允许扩容", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。实例扩容存在锁表等高危操作且可能阻塞业务，因此存在故障节点的实例不允许执行扩容。"}, {"no": 200, "origId": 163, "type": "判断题", "question": "POSTMASTER类型的参数,在数据库启动时确定,可以通过配置文件指定,修改后无需重启数据库即可生效", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。POSTMASTER类型参数在启动时由配置文件确定，修改后必须重启数据库才能生效，不能在线重载。"}, {"no": 201, "origId": 164, "type": "判断题", "question": "Quorum协议机制实现DN自选主和日志复制,解决AZ内RTO抖动问题", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。Quorum协议主要实现多数派日志同步与事务提交；DN自选主及解决AZ内RTO抖动是基于Paxos一致性协议实现。"}, {"no": 202, "origId": 165, "type": "判断题", "question": "SIGHUP类型参数为数据库全局参数,可在数据库启动时设置或者在数据库启动后,发送指令重新加载", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。SIGHUP类型为全局参数，既可在启动时设定，也可在运行中发信号重新加载使其生效，无需重启。"}, {"no": 203, "origId": 166, "type": "判断题", "question": "sql_compatibility参数只能在创建数据库和修改数据库属性的时候设置", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。sql_compatibility只能在CREATE DATABASE或ALTER DATABASE修改库属性时设置，运行中不可更改。"}, {"no": 204, "origId": 167, "type": "判断题", "question": "UGO可将源数据库中的DDL、DML和DCL一键自动转换为华为云GaussDB/RDS的SQL语法,通过数据库评估、对象迁移两大核心功能和自动化语法转换", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。UGO通过数据库评估、对象迁移两大功能，将源库DDL/DML/DCL一键自动转换为GaussDB/RDS的SQL语法。"}, {"no": 205, "origId": 168, "type": "判断题", "question": "数据库集群包含一个或多个已命名数据库,用户和角色在整个集群范围内是共享的,但是其数据并不共享", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。openGauss集群含多个命名库，用户和角色在集群范围共享，但各数据库的数据相互独立不共享。"}, {"no": 206, "origId": 169, "type": "判断题", "question": "数据库使用过程中,存在多个通信链路,除客户端与服务端之间外,还有工具与工具之间等链路,不同链路使用相同的SSL证书", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。GaussDB不同通信链路使用不同的SSL证书，客户端与服务端、工具与工具之间的链路证书相互独立，并不会共用同一套证书。"}, {"no": 207, "origId": 170, "type": "判断题", "question": "统一审计策略语法要么针对DDL行为,要么针对DML语法行为,同一个审计策略不可同时包含DDL和DML行为", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。统一审计策略语法要么针对DDL行为，要么针对DML行为，同一个审计策略不可同时包含DDL和DML两类行为。"}, {"no": 208, "origId": 171, "type": "判断题", "question": "相比于UStore存储引擎,AStore存储引擎在数据频繁更新时存储空间膨胀较小", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。AStore采用Append-Only追加更新，频繁更新会产生大量历史版本，空间膨胀更严重；UStore原地更新反而空间膨胀更小。"}, {"no": 209, "origId": 172, "type": "判断题", "question": "用户登录GaussDB数据库前需要先检查database的正确性,检查方式为:校验database是否在gs-hba.conf配置文件中体现,如果不存在,则登录认证失败", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。用户登录时GaussDB会校验database是否在gs_hba.conf中配置，依据其中的数据库、客户端及认证方式条目匹配，不存在则认证失败。"}, {"no": 210, "origId": 173, "type": "判断题", "question": "用户在初始化数据库、创建用户、修改用户时,可通过设置password-policy参数决定是否采用密码复杂度校验", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。通过password_policy参数可控制密码复杂度校验策略，在初始化数据库、创建用户及修改用户设置口令时生效。"}, {"no": 211, "origId": 174, "type": "判断题", "question": "与WHERE筛选不同,HAVING条件中不能包含聚集函数,是对分组前的数据进行过滤", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。HAVING用于对分组后的结果进行过滤，且常包含聚集函数以筛选特定分组；对分组前数据过滤的是WHERE子句。"}, {"no": 212, "origId": 175, "type": "判断题", "question": "存储过程内commit/rollback时,显式游标为保证在commit/rollback后仍可用,会缓存游标所有数据,若游标数据量较大,此过程耗时可能较长", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。存储过程内执行commit/rollback后，为保证显式游标仍可用，系统会缓存游标所有数据，数据量大时该缓存过程会较耗时。"}, {"no": 213, "origId": 176, "type": "判断题", "question": "当对多个SELECT语句的执行结果进行UNION和INTERSECT操作的时候,会优先处理INTERSECT", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。教材明确当对多个SELECT结果进行UNION和INTERSECT复合运算时，会优先处理INTERSECT，其优先级高于UNION。"}, {"no": 214, "origId": 177, "type": "判断题", "question": "当前GaussDB的M-Compatibility模式数据库不支持审计能力,但支持脱敏能力", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。M-Compatibility模式数据库当前既不支持审计能力，也不支持动态脱敏能力，题干称其支持脱敏与事实不符。"}, {"no": 215, "origId": 178, "type": "判断题", "question": "动态调用存储过程必须使用匿名的语句块将存储过程或语句块包在里面", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。动态调用存储过程须使用匿名语句块（BEGIN…END）将存储过程或语句块包裹起来，以实现运行期动态执行。"}, {"no": 216, "origId": 179, "type": "判断题", "question": "动态游标在声明时不绑定SQL语句,在打开游标时通过OPEN FOR动态绑定SQL语句", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。动态游标声明时不绑定具体SQL语句，仅在OPEN时通过OPEN FOR动态关联SELECT语句，实现运行期灵活绑定。"}, {"no": 217, "origId": 180, "type": "判断题", "question": "GaussDB数据库的用户可以自己添加定制化的弱口令,弱口令字典中的口令存放在GS-GLOBAL-CHAIN系统表中", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。弱口令字典中的口令实际存放在gs_global_config系统表（weak_password记录），而非防篡改用的GS_GLOBAL_CHAIN表。"}, {"no": 218, "origId": 181, "type": "判断题", "question": "GaussDB数据库完全兼容所有的MySQL语法", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。GaussDB对MySQL语法的兼容存在范围限制，M-Compatibility模式并不能完全兼容所有MySQL语法与特性。"}, {"no": 219, "origId": 182, "type": "判断题", "question": "GaussDB优化器与MySQL的优化器存在差异由于优化器生成的执行计划的差异,可能导致GaussDB行为与MySQL行为的不一致,从而影响业务数据结果", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。优化器差异只影响执行计划与性能，不会改变SQL语义的正确结果，业务数据结果应当保持一致而非受影响。"}, {"no": 220, "origId": 183, "type": "判断题", "question": "GREATEST表达式的列表中的NULL值将被忽略,只有所有表达式的结果都是NULL的时候,结果才是NULL", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。GREATEST会忽略列表中的NULL值，仅在所有表达式结果均为NULL时，整体结果才返回NULL。"}, {"no": 221, "origId": 184, "type": "判断题", "question": "与物理迁移不同,逻辑迁移不涉及直接复制数据库文件,而是通过导出数据为中间格式(如SQL脚本CSV文件等),然后在目标数据库中导入这些数据来实现迁移", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。逻辑迁移不直接复制数据库文件，而是将数据导出为SQL脚本、CSV等中间格式，再在目标库导入实现迁移。"}, {"no": 222, "origId": 185, "type": "判断题", "question": "关于GaussDB数据库的配置访问规则,用户在访问数据库前,需要在服务端的配置文件gs-hba.conf中配置客户端信息和认证方式", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。GaussDB通过服务端gs_hba.conf配置文件规定客户端地址、数据库及认证方式，用户访问前须配置对应访问规则。"}, {"no": 223, "origId": 186, "type": "判断题", "question": "关于表达式,SOME是ANY的同义词,但IN与ANY不可以等效替换", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。SOME是ANY的同义词，且IN等价于“=ANY(子查询)”，二者可以等效替换，题干后半句表述与事实相反。"}, {"no": 224, "origId": 187, "type": "判断题", "question": "关于传统审计,各审计项的开关支持动态加载。在数据库运行期间修改审计项参数的值,需要重启数据库方可生效", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。传统审计各审计项开关支持动态加载，运行期修改审计参数后无需重启数据库即可生效，题干称需重启错误。"}, {"no": 225, "origId": 188, "type": "判断题", "question": "行级访问控制的目的是控制表中行级数据可见性通过在数据表上预定义Filter,在查询优化阶段将满足条件的表达式应用到执行计划上,影响最终的执行结果", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。行级访问控制通过在表上预定义Filter，在查询优化阶段将过滤表达式作用于执行计划，从而控制行数据的可见性。"}, {"no": 226, "origId": 189, "type": "判断题", "question": "基于分布式存储实现的分布式数据库的优势是随机写转为顺序写,适合读多写少的应用", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。基于分布式存储的数据库优势是将随机写转为顺序写，更适合写多读少的应用场景，而非题干所说的读多写少。"}, {"no": 227, "origId": 190, "type": "判断题", "question": "GaussDB默认配置了SSL连接所需要的安全的证书、私钥,用户不可以替换为自己的证书、私钥", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。GaussDB默认虽提供SSL证书与私钥，但允许用户替换为自有的证书和私钥，以满足自身安全合规需求。"}, {"no": 228, "origId": 191, "type": "判断题", "question": "HAVING子句是在分组后进行过滤数据,条件中经常包含聚集函数,来过滤出特定的组", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。HAVING子句在GROUP BY分组之后对分组结果进行过滤，条件中经常包含聚集函数以筛选出符合要求的特定分组。"}, {"no": 229, "origId": 192, "type": "判断题", "question": "传统审计通过定制化审计策略来实现高效安全审计。管理员可以对数据库中某特定对象(模式/表/列)打资源标签，并针对特定资源标签和过滤条件创建审计策略。", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。对特定对象打资源标签并基于标签创建审计策略属于统一审计机制，传统审计通过GUC参数开关配置，并非该方式。"}, {"no": 230, "origId": 193, "type": "判断题", "question": "相关子查询先执行父查询，再执行子查询，每执行一次父查询，子查询都要重新计算一次。", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。相关子查询（关联子查询）的子查询中引用了父查询（外层查询）的列，无法独立执行。其执行流程为：先执行父查询并取出一行，再执行子查询（使用该行的值进行计算），每处理父查询的一行，子查询都要重新计算一次。故该描述正确，选 A（正确）。"}, {"no": 231, "origId": 194, "type": "判断题", "question": "DCC是自研分布式配置中心组件，底层基于DCF分布式共识框架实现，不支持KV存储。具有高可用能力，cm-server可在dcc模式下实现自主", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。DCC是GaussDB自研的分布式配置中心组件，底层基于DCF分布式共识框架实现，且本身支持KV存储，题干中“不支持KV存储”表述错误。"}, {"no": 232, "origId": 195, "type": "判断题", "question": "DN的同步复制是，当客户端向主机发起连接请求，并提交数据库增、删、查、改等事务的时候，主机会将记录日志发送给备机，并立即向客户端返回成功消息", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。同步复制下主机会先将WAL日志发送给备机，待备机响应后主机才向客户端返回成功消息；描述中“立即返回”属于异步复制行为，并非同步复制。"}, {"no": 233, "origId": 196, "type": "判断题", "question": "集群启动分为两阶段，启动etcd和启动剩余集群组件。如果启动etcd失败，psux查看有没有om-monitor线程，没有就定位om-monitor问题", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。集群启动分两阶段：先启动etcd，再启动其余集群组件；若etcd启动失败，应通过ps ux查看om-monitor线程是否存在，缺失则定位om-monitor问题。"}, {"no": 234, "origId": 197, "type": "判断题", "question": "集群正常情况下，备GTM会拒绝客户端服务请求，主要负责执行主GTM的数据备份指令，以及CM Agent的状态检测任务。", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。备GTM会拒绝客户端服务请求，主要负责执行主GTM的数据备份指令以及CM Agent的状态检测任务，仅在主GTM故障时才升主对外服务。"}, {"no": 235, "origId": 198, "type": "判断题", "question": "配置文件gs_hba.conf的一行写一条信息表示一个认证规则，越靠后优先级越高", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。gs_hba.conf每条记录表示一个认证规则，系统按从上到下顺序匹配、首条命中即生效，因此越靠前的规则优先级越高，而非越靠后越高。"}, {"no": 236, "origId": 199, "type": "判断题", "question": "隐式游标主要用于对查询语句的处理，尤其是在查询结果为多条记录的情况下？", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。隐式游标由系统自动管理，主要用于处理单行查询及DML操作；多条记录结果集应使用显式游标处理，题干描述对象有误。"}, {"no": 237, "origId": 201, "type": "判断题", "question": "GOTO支持从一个IF子句跳转到另一个IF子句或者从一个CASE语句的WHEN子句跳转到另外一个WHEN子句", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。GOTO不支持从IF子句跳转到另一个IF子句，也不支持在CASE语句各WHEN子句之间跳转，这属于GOTO明确不支持的业务场景。"}, {"no": 238, "origId": 222, "type": "判断题", "question": "ODBC为应用程序与数据库的中心层，负责把应用程序发出的SQL指令传到数据库当中，自身同时解析SQL语法", "options": {"A": "对", "B": "错"}, "answer": ["B"], "explanation": "题干说法错误。ODBC是应用程序与数据库之间的中间层，负责转发SQL指令并管理连接，但本身并不解析SQL语法，语法解析由数据库服务端完成。"}, {"no": 239, "origId": 223, "type": "判断题", "question": "GaussDB闪回功能只支持AStore存储引擎，基于多版本控制机制时具有闪回查询和闪回表功能，基于系统回收站时具有闪回DROP/TRUNCATE功能。", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。GaussDB闪回功能仅支持UStore存储引擎，基于多版本控制提供闪回查询和闪回表，基于系统回收站提供闪回DROP/TRUNCATE，而非AStore。"}, {"no": 240, "origId": 224, "type": "判断题", "question": "om_monitor，看护CM Agent的定时任务，其唯一的任务是在CM Agent停止的情况下将CM Agent重启。", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。om_monitor是看护CM Agent的定时任务，其唯一职责是在CM Agent停止运行时将其重新拉起，从而保障CM Agent持续存活。"}, {"no": 241, "origId": 225, "type": "判断题", "question": "非相关子查询不能单独运行，是和父查询相关的。先执行父查询，再执行子查询。", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。非相关子查询与父查询无关、可独立运行，执行时先执行子查询得到结果集再用于父查询过滤，而非先执行父查询。"}, {"no": 242, "origId": 226, "type": "判断题", "question": "创建自定义函数时，如果参数或返回值带有精度，不进行精度检测。", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。创建自定义函数时，若参数或返回值带有精度，GaussDB不会进行精度检测，精度声明仅作形式存在，不影响实际存储与计算。"}, {"no": 243, "origId": 227, "type": "判断题", "question": "POSTMASTER类型的参数是固定参数，在创建数据库的时候确定，用户无法修改，只能通过show语法或者pg_settings视图进行查看。", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。题干描述的是INTERNAL类型参数；POSTMASTER类型参数是数据库服务端参数，在启动时确定，可通过配置文件修改，需重启生效。"}, {"no": 244, "origId": 228, "type": "判断题", "question": "GaussDB兼容oracle风格的自定义函数不支持参数注释的查看与导出、导入。", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。GaussDB兼容Oracle风格的函数支持参数注释的查看、导出与导入，并非不支持参数注释相关操作，题干表述与事实相反。"}, {"no": 245, "origId": 229, "type": "判断题", "question": "DN重建命令(cm_ctl build)只能在备机上执行。", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。cm_ctl build用于DN重建，只能在备机（备DN）上执行，以基于主机数据重建备机，主机上不允许执行该重建命令。"}, {"no": 246, "origId": 230, "type": "判断题", "question": "DN重建命令(cm_ctl build)无需确认主机---备机的双机连接信息正确。", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。执行cm_ctl build前必须确认主机与备机双机连接信息正确，否则重建会因连接异常失败，连接信息校验是重建前的必要前提。"}, {"no": 247, "origId": 231, "type": "判断题", "question": "GaussDB默认配置了SSL连接所需要的安全的证书、私钥,用户不可以替换为自己的证书、私钥。", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。GaussDB虽默认提供SSL所需证书和私钥，但用户可替换为自有的证书与私钥，以满足企业自定义安全合规及信任链要求。"}, {"no": 248, "origId": 233, "type": "判断题", "question": "用户通过JDBC连接GaussDB服务器时，可以通过开启SSL加密客户端和服务器之间的通讯，为敏感数据在Internet上的传输提供一种安全保障手段。", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。通过JDBC连接GaussDB时可开启SSL加密客户端与服务器间的通信，为Internet上敏感数据的传输提供机密性与完整性安全保障。"}, {"no": 249, "origId": 234, "type": "判断题", "question": "在GaussDB中元数据默认存储为大写，如果从元数据默认存储为小写的数据库迁移至GaussDB时，小写的元数据会变为大写。", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。GaussDB中元数据默认存储为小写；当从元数据默认大写的库迁移至GaussDB时，大写元数据会转为小写，而非题干所述小写变大写。"}, {"no": 250, "origId": 235, "type": "判断题", "question": "存在原GaussDB的系统函数和MySQL系统函数同名，但是M-Compatibility兼容模式下尚未支持这些函数的情况。", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。确实存在部分原GaussDB系统函数与MySQL系统函数同名，但在M-Compatibility兼容模式下尚未支持这些同名函数，迁移时需注意兼容性差异。"}, {"no": 251, "origId": 236, "type": "判断题", "question": "在oracle中user、schema强绑定，一个user对应一个schema;在GaussDB，一个user可以对应多个schema，user只是用来登录数据库，schema用来逻辑隔离。", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。Oracle中user与schema强绑定，一个user对应一个schema；GaussDB中一个user可对应多个schema，user仅用于登录，schema负责逻辑隔离。"}, {"no": 252, "origId": 237, "type": "判断题", "question": "GaussDB允许COUNT(*) ORDER BY col，但执行计划隐式移除ORDER BY，oracle不允许在一起使用，并且不会自动忽略。", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。事实恰相反：Oracle允许COUNT(*) ORDER BY col并隐式移除ORDER BY，而GaussDB并不支持该写法，题干将两者行为颠倒描述。"}, {"no": 253, "origId": 238, "type": "判断题", "question": "GaussDB数据库的同一张表上可以创建多个行级访问控制策略，一张表最多允许创建10个行级访问控制策略。", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "题干说法错误。GaussDB同一张表上可创建多个行级访问控制策略，但单表最多允许创建100个，而非题干所述的10个，数量上限应以100为准。"}, {"no": 254, "origId": 239, "type": "判断题", "question": "对于隐式游标的操作，如定义、打开、取值及关闭操作，都由系统自动地完成，无需用户进行处理。", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "题干说法正确。隐式游标的定义、打开、取值及关闭等操作均由系统自动完成，用户无需手动干预，适用于单行结果的DML与查询处理。"}, {"no": 255, "origId": 240, "type": "判断题", "question": "PL/SQL是一种可载入的过程语言，其应用方法与存储过程相似，但存储过程有返回值，PL/SQL语言函数无返回值。", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "GaussDB中函数(function)有返回值，存储过程(procedure)无返回值；题干将两者颠倒，故错误。"}, {"no": 256, "origId": 241, "type": "判断题", "question": "MySQL在排序时会把NULL值排序在后面，而GaussDB默认将NULL值默认排在最前面。", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "MySQL排序时NULL值排在前面，GaussDB默认将NULL值排在最后(升序)；题干描述正相反，故错误。"}, {"no": 257, "origId": 242, "type": "判断题", "question": "用户和角色在整个集群范围内是共享的，其数据也是共享的。即用户可以连接任何数据库，当连接成功后，任何用户都能访问任何数据库。", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "集群内用户和角色共享，但各数据库的数据并不共享，用户连接不同库看到的数据不同；题干说数据共享错误。"}, {"no": 258, "origId": 243, "type": "判断题", "question": "Oracle的BINARY FLOAT是32位浮点数，GaussDB不支持，使用DOUBLE PRECISION代替。", "options": {"A": "正确", "B": "错误"}, "answer": ["B"], "explanation": "Oracle的BINARY_FLOAT是32位单精度浮点，GaussDB不支持而用REAL代替；题干说用DOUBLE PRECISION代替错误。"}, {"no": 259, "origId": 244, "type": "判断题", "question": "同一个审计策略下，相同资源标签可以绑定不同的审计行为，相同行为可以绑定不同的资源标签，操作\"ALL\"类型包括DDL或者DML下支持的所有操作。", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "统一审计允许同一策略下相同资源标签绑定不同审计行为，相同行为也可绑定不同资源标签，ALL涵盖DDL/DML全部操作，描述正确。"}, {"no": 260, "origId": 245, "type": "判断题", "question": "防篡改表如果为分区表，则不支持exchange partition、drop partition、truncate partition等操作。", "options": {"A": "正确", "B": "错误"}, "answer": ["A"], "explanation": "防篡改账本表的特性约束规定：分区防篡改表不支持exchange/drop/truncate partition等操作，描述正确。"}, {"no": 261, "origId": 202, "type": "填空题", "question": "Oracle的BINARY_FLOAT是(    )位浮点数，GaussDB不支持，使用REAL代替。(填写阿拉伯数字)", "options": {}, "answer": ["32"], "explanation": "应填入：32。Oracle的BINARY_FLOAT为32位IEEE 754单精度浮点数，GaussDB不兼容该类型，迁移时统一使用REAL（32位浮点）替代，故应填32位。"}, {"no": 262, "origId": 203, "type": "填空题", "question": "PsyCopg2是对(      )的封装主要使用c语言实现，既高效又安全。它具有客户端游标和服务器端游标、异步通信和通知、支持\"COPYTO/COPYFROM\"功能。(填写小写英文)", "options": {}, "answer": ["libpq"], "explanation": "应填入：libpq。Psycopg2是Python的GaussDB驱动，底层封装了C语言实现的libpq客户端库，借此实现高效安全的连接、游标及COPY等通信能力。"}, {"no": 263, "origId": 204, "type": "填空题", "question": "SQL语句中的数据限制功能，(        )子句设置开始返回的位置。(填写大写英文)", "options": {}, "answer": ["OFFSET"], "explanation": "应填入：OFFSET。分页查询中OFFSET子句用于指定跳过（开始返回）的行偏移量位置，与LIMIT配合实现Top-N及分页，故设置开始返回位置的关键字为OFFSET。"}, {"no": 264, "origId": 205, "type": "填空题", "question": "SQL语句中的数据限制功能，(        )子句允许限制查询返回的行。可以指定偏移量，以及要返回的行数或行百分比，可以使用此子句实现top-N报表。(填写大写英文)", "options": {}, "answer": ["LIMIT"], "explanation": "应填入：LIMIT。LIMIT子句用于限制查询返回的行数，可指定起始偏移、返回行数或行百分比，是实现Top-N报表与分页的核心子句，故应填LIMIT。"}, {"no": 265, "origId": 206, "type": "填空题", "question": "采用PBKDF2算法对口令进行单向不可逆加密，哈希算法可通过password-encryption-type参数配置，当该参数值为(     )时，表示采用sm3方式对密码加密。(填写阿拉伯数值)", "options": {}, "answer": ["3"], "explanation": "应填入：3。password_encryption_type取值0/1/2/3，其中3表示采用国密SM3算法对口令单向加密，安全性最高，故该参数值为3时表示使用sm3方式加密密码。"}, {"no": 266, "origId": 207, "type": "填空题", "question": "用户锁定和解锁审计的审计开关是:audit_user_locked，其默认值是(    )。(填写阿拉伯数字)", "options": {}, "answer": ["1"], "explanation": "应填入：1。审计参数audit_user_locked用于控制是否开启用户锁定与解锁审计功能，其默认值为1（开启），即系统默认记录账户被锁定和解锁的安全事件。"}, {"no": 267, "origId": 208, "type": "填空题", "question": "主DN未发生故障，因为负载均衡等原因进行(    )，然后备升主，开始接管业务。(填写小写英文)", "options": {}, "answer": ["switchover"], "explanation": "应填入：switchover。主DN无故障时因负载均衡等计划内原因进行switchover（主备倒换），倒换后备DN升主接管业务；区别于故障触发的failover，故填switchover。"}, {"no": 268, "origId": 209, "type": "填空题", "question": "job_queue_processes表示系统可以并发执行的job数目，该参数为postmaster级别，通过gs_guc设置，需要重启gaussdb才能生效，其默认值是(    )。", "options": {}, "answer": ["10"], "explanation": "应填入：10。job_queue_processes为postmaster级参数，表示可并发执行的job数目，取值范围0~1000，默认值为10，需通过gs_guc修改并重启gaussdb方可生效。"}, {"no": 269, "origId": 210, "type": "填空题", "question": "M-Compatibility模式的GaussDB数据库支持使用(       )创建事务中的保存点(子事务)，并允许通过填空题ROLLBACKTOSAVEPOINT回滚到特定的保存点而不影响整个事务的状态。(填写大写英文)", "options": {}, "answer": ["SAVEPOINT"], "explanation": "应填入：SAVEPOINT。M-Compatibility模式下支持用SAVEPOINT创建事务中的保存点（子事务），并可配合ROLLBACK TO SAVEPOINT回滚到指定保存点而不影响整个事务。"}, {"no": 270, "origId": 211, "type": "填空题", "question": "CM检测到CN连续故障时长超过(    )秒，CMS会发起CN剔除操作，CN处于Deleting中。", "options": {}, "answer": ["25"], "explanation": "应填入：25。CM监控中，当检测到CN连续故障时长超过25秒，CMS会发起CN剔除操作使该CN处于Deleting状态，以隔离异常节点保障集群整体可用性。"}, {"no": 271, "origId": 212, "type": "填空题", "question": "Oracle的BINARY_DOUBLE是(    )位浮点数，GaussDB使用DOUBLE PRECISION代替。(填写阿拉伯数字)", "options": {}, "answer": ["64"], "explanation": "应填入：64。Oracle的BINARY_DOUBLE是64位IEEE 754双精度浮点数，GaussDB不支持该类型，迁移时使用DOUBLE PRECISION（64位双精度）替代，故应填64位。"}, {"no": 272, "origId": 213, "type": "填空题", "question": "分布式GaussDB数据库的(    )组件模块，负责存储业务数据、执行数据查询任务以及返回执行结果。(填写大写英文字母简称)", "options": {}, "answer": ["DN"], "explanation": "应填入：DN。在分布式GaussDB中，DN（Data Node，数据节点）负责存储业务数据、执行数据查询任务并向CN返回执行结果，是实际承载数据与计算的存储组件。"}, {"no": 273, "origId": 214, "type": "填空题", "question": "GaussDB采用PBKDF2算法对口令进行单向不可逆加密，哈希算法可通过password_encryption_type参数配置，当该参数为(    )时，表示采用sha256和MD5方式对密码加密。(填写阿拉伯数字)", "options": {}, "answer": ["1"], "explanation": "应填入：1。password_encryption_type参数中，1表示采用sha256和MD5组合方式对口令加密（含MD5，不推荐），区别于2（仅sha256）与3（sm3），故此处填1。"}, {"no": 274, "origId": 215, "type": "填空题", "question": "聚集过滤主要通过(    )子句来实现，其作用是与GROUP BY子句配合用来选择特殊的组。相当于条件筛选，将组的一些属性与一个常数值比较。(填写大写英文)", "options": {}, "answer": ["HAVING"], "explanation": "应填入：HAVING。聚集过滤通过HAVING子句实现，它与GROUP BY配合使用，对分组后的结果按条件进行筛选，相当于对组属性与常数值比较后选择特殊组。"}, {"no": 275, "origId": 216, "type": "填空题", "question": "GaussDB使用OPEN(    )的方式在存储过程内执行动态语句查询，结合了游标机制，适合处理多行查询结果，尤其是在需要多次提取数据时非常有效。(填写大写英文)", "options": {}, "answer": ["FOR"], "explanation": "应填入：FOR。GaussDB在存储过程内可用OPEN FOR执行动态语句查询，结合游标机制处理多行结果，适合需多次提取数据的场景，故OPEN后接FOR构成动态游标语法。"}, {"no": 276, "origId": 217, "type": "填空题", "question": "base目录下存储每个数据库的基本数据文件。每个数据库都有一个以其(    )命名的子目录，里面包含了该数据库中的表和索引数据文件。(填写小写英文)", "options": {}, "answer": ["oid"], "explanation": "应填入：oid。base目录存放各数据库基本文件，每个数据库对应一个以其oid（对象标识符）命名的子目录，内含该库的表、索引等数据文件，故子目录以oid命名。"}, {"no": 277, "origId": 218, "type": "填空题", "question": "GaussDB的(          )必须且只能引用GROUP BY子句中的列或聚合函数中使用的列，而MySQL支持对此行为进行扩展。(填写大写英文)", "options": {}, "answer": ["HAVING"], "explanation": "应填入：HAVING。GaussDB要求HAVING子句必须且只能引用GROUP BY中的列或聚合函数使用的列，MySQL则对此做了扩展允许引用非分组列，故该约束指向HAVING。"}, {"no": 278, "origId": 219, "type": "填空题", "question": "GaussDB数据库提供了对Psycopg2特性的支持，并且支持Psycopg2通过(       )模式连接。(填写大写英文简称)", "options": {}, "answer": ["SSL"], "explanation": "应填入：SSL。GaussDB支持Psycopg2特性并支持其通过SSL模式连接，借助OpenSSL实现客户端与服务器端的安全加密通信，保障敏感数据在传输中的安全性。"}, {"no": 279, "origId": 220, "type": "填空题", "question": "GTM的角色与DN类似，有primary,standby和(    )三种，通过外部命令switchover/failover/notify进行角色间的转换。(填写小写英文)", "options": {}, "answer": ["pending"], "explanation": "应填入：pending。GTM角色与DN类似，存在primary、standby和pending三种，通过外部命令switchover/failover/notify完成角色转换，pending为待定（候选）状态。"}, {"no": 280, "origId": 221, "type": "填空题", "question": "数据库集群的主机和备机之间同步业务流，请将主机的具体操作拖拽至相应的步骤上？\n__________________________----- 业务线程将wa1日志写入xlog buffer   步骤一\n把事务所记录的wal日志flush到磁盘中。                    步骤二\n通过walsender/线程将主机的wa1日志send到备机   步骤三 _________________________---", "options": {}, "answer": ["wal writer进程将xlog buffer中的WAL日志写入WAL文件"], "explanation": "应填入：wal writer进程将xlog buffer中的WAL日志写入WAL文件。主备同步时序为业务线程写xlog buffer→wal writer将buffer中WAL写入WAL文件→flush落盘→walsender发往备机，故步骤二为该写入动作。"}, {"no": 281, "origId": 278, "type": "填空题", "question": "线程(  )(填写小写英文)的主要功能是周期性的把日志缓冲区的内容同步到磁盘上。", "options": {}, "answer": ["walwriter"], "explanation": "Walwriter是后台WAL写线程，主要功能为周期性地将WAL日志缓冲区的内容刷写到磁盘，保障日志持久化。"}, {"no": 282, "origId": 279, "type": "填空题", "question": "GaussDB采用CSN替代事务快照，固定的(  )(填写阿拉伯数字)字节，与活跃事务数量无关，大规模分布式下性能提升明显。", "options": {}, "answer": ["8"], "explanation": "GaussDB以CSN(提交序列号)替代事务快照，固定占用8字节且与活跃事务数量无关，大规模分布式下性能提升明显。"}, {"no": 283, "origId": 280, "type": "填空题", "question": "在CASE表达式中，如果各WHEN condition都不为真，表达式的结果就是在ELSE子句执行的result。如果省略了ELSE子句且没有匹配的条件，结果为(  )(填写小写英文)。", "options": {}, "answer": ["null"], "explanation": "CASE表达式中若各WHEN条件均不满足且省略ELSE子句，则整个表达式结果为NULL。"}, {"no": 284, "origId": 281, "type": "填空题", "question": "(  )(填写小写英文)子句是在分组后进行过滤数据，条件中经常包含聚集函数，来过滤出特定的组。", "options": {}, "answer": ["having"], "explanation": "HAVING子句用于对GROUP BY分组后的结果进行过滤，条件常包含聚集函数，以筛选特定分组。"}, {"no": 285, "origId": 282, "type": "填空题", "question": "enable_prevent_job_task_startup参数可以控制是否启动job线程，其默认值是(  )(填写小写英文)。", "options": {}, "answer": ["off"], "explanation": "enable_prevent_job_task_startup控制是否启动job线程，属SIGHUP参数，默认值为off(允许启动job线程)。"}, {"no": 286, "origId": 283, "type": "填空题", "question": "GaussDB的M兼容模式下，对象命名长度上限为(  )(填写阿拉伯数字)个字节，当对象名超过上限时，会做截断处理。", "options": {}, "answer": ["63"], "explanation": "GaussDB对象命名长度上限为63字节，超过上限时会对对象名做截断处理(M兼容模式同样适用)。"}];
+const TYPE_ORDER = ['单选题', '多选题', '判断题', '填空题'];
+const TYPE_CLASS = { '单选题': 'type-单选题', '多选题': 'type-多选题', '判断题': 'type-判断题', '填空题': 'type-填空题' };
+const TIPS = {
+  '单选题': '先圈出题干的限定词（如“正确 / 错误 / 不属于 / 首要 / 默认”），再逐项比对概念边界；能确定唯一符合题意的选项即可作答。',
+  '多选题': '多选题每一项都要独立判断，不能因为某一项正确就停止分析；尤其注意“包括 / 属于 / 正确”等限定词，避免漏选或多选。',
+  '判断题': '判断题常见陷阱是绝对化表述与概念偷换（如“所有 / 只能 / 不支持”）；把题干与准确概念逐句对照，只要有一处不符就选“错误”。',
+  '填空题': '填空题要抓住空格前后的限定语，填写标准术语、关键字或题目要求的格式；注意大小写、英文拼写与数字范围。'
+};
+
+const state = {
+  filter: 'all',
+  query: '',
+  selected: {},
+  checked: {},
+};
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function norm(s) { return String(s || '').trim().toLowerCase(); }
+function qid(q) { return q.no; }
+function isCorrect(q) {
+  const sel = state.selected[qid(q)];
+  if (!sel) return false;
+  if (q.type === '填空题') return norm(sel) === norm(q.answer[0]);
+  const a = [...sel].sort().join('|');
+  const b = [...q.answer].sort().join('|');
+  return a === b;
+}
+function answerFull(q) {
+  if (q.type === '判断题') return q.answer.map(a => a + '（' + (a === 'A' ? '正确' : '错误') + '）').join('、');
+  if (q.type === '填空题') return q.answer.join('、');
+  return q.answer.join('、');
+}
+function answerShort(q) {
+  if (q.type === '判断题') return q.answer.map(a => a + (a === 'A' ? '(正确)' : '(错误)')).join('/');
+  return q.answer.join('');
+}
+
+function optionClass(q, key) {
+  let cls = 'option';
+  const sel = state.selected[qid(q)] || (q.type === '多选题' ? [] : '');
+  const checked = state.checked[qid(q)];
+  if (q.type === '多选题') {
+    if (sel.includes(key)) cls += ' selected';
+  } else if (q.type !== '填空题') {
+    if (sel === key) cls += ' selected';
+  }
+  if (checked) {
+    if (q.answer.includes(key)) cls += ' correct';
+    else if ((q.type === '多选题' && sel.includes(key)) || (q.type !== '多选题' && sel === key)) cls += ' wrong';
+  }
+  return cls;
+}
+
+function cardHTML(q) {
+  const uid = 'q' + q.no;
+  let optionsHTML = '';
+  if (q.type === '填空题') {
+    const val = state.selected[qid(q)] || '';
+    optionsHTML = `<div class="fill-wrap"><input class="fill-input" data-no="${q.no}" value="${esc(val)}" placeholder="请输入你的答案，然后按 Enter 或点击「核对答案」"></div>`;
+  } else {
+    const keys = Object.keys(q.options).sort();
+    optionsHTML = `<div class="options">` + keys.map(k => {
+      return `<button type="button" class="${optionClass(q, k)}" data-no="${q.no}" data-key="${k}">
+        <span class="letter">${k}</span>
+        <span class="opt-text">${esc(q.options[k])}</span>
+      </button>`;
+    }).join('') + `</div>`;
+  }
+
+  let analysisHTML = '';
+  if (q.type !== '填空题') {
+    const keys = Object.keys(q.options).sort();
+    analysisHTML = `<div class="analysis-box">
+      <h4>逐项判断</h4>
+      ${keys.map(k => {
+        const ok = q.answer.includes(k);
+        return `<div class="analysis-item ${ok ? 'correct' : 'incorrect'}">
+          <span class="mark">${ok ? '✓' : '✗'}</span>
+          <span><span class="opt-key">${k}.</span> ${esc(q.options[k])}</span>
+          <span class="opt-flag">${ok ? (q.type === '多选题' ? '应选' : '正确答案') : '不符合题意'}</span>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }
+
+  let ansLine = '';
+  if (q.type === '填空题' || q.type === '判断题') {
+    ansLine = `<span class="label">正确答案</span><b>${esc(answerFull(q))}</b>`;
+  } else if (q.type === '单选题') {
+    const k = q.answer[0];
+    ansLine = `<span class="label">正确答案</span><b>${esc(k)}</b><span class="ans-text">${esc(q.options[k] || '')}</span>`;
+  } else {
+    ansLine = `<span class="label">正确答案</span><b>${esc(answerFull(q))}</b>`;
+  }
+
+  const searchKey = [q.no, q.type, q.question, Object.values(q.options).join(' '), q.answer.join(' '), q.explanation].join(' ').toLowerCase();
+
+  return `<article class="q-card" id="${uid}" data-type="${esc(q.type)}" data-no="${q.no}" data-search="${esc(searchKey)}">
+    <div class="q-top">
+      <span class="q-no">${String(q.no).padStart(2, '0')}</span>
+      <span class="q-type ${TYPE_CLASS[q.type]}">${esc(q.type)}</span>
+    </div>
+    <h3 class="q-text">${esc(q.question)}</h3>
+    ${optionsHTML}
+    <div class="q-actions">
+      <button type="button" class="btn-primary btn-check" data-no="${q.no}">核对答案</button>
+      <button type="button" class="btn-reveal" data-no="${q.no}">查看答案与详解</button>
+      <span class="check-result" data-result="${q.no}"></span>
+    </div>
+    <div class="q-detail" id="detail-${q.no}" hidden>
+      <div class="answer-strip">${ansLine}</div>
+      <p class="exp-title">详解 · 为什么</p>
+      <p class="exp-text">${esc(q.explanation)}</p>
+      ${analysisHTML}
+      <div class="method-box"><b>解题方法：</b>${esc(TIPS[q.type])}</div>
+    </div>
+  </article>`;
+}
+
+function render() {
+  const sectionsEl = document.getElementById('sections');
+  let html = '';
+  for (const type of TYPE_ORDER) {
+    const list = QUESTIONS.filter(q => q.type === type);
+    html += `<section class="type-section" id="sec-${type}" data-type="${type}">
+      <div class="section-head">
+        <h2>${type} <span class="sec-count">${list.length} 题</span></h2>
+        <span class="sec-en">${type === '单选题' ? 'Single Choice' : type === '多选题' ? 'Multiple Choice' : type === '判断题' ? 'True / False' : 'Fill in the Blank'}</span>
+      </div>
+      ${list.map(cardHTML).join('')}
+    </section>`;
+  }
+  sectionsEl.innerHTML = html;
+  renderKey();
+  applyFilter();
+  syncCheckedUI();
+}
+
+function renderKey() {
+  const grid = document.getElementById('keyGrid');
+  grid.innerHTML = QUESTIONS.map(q => {
+    let ans = q.type === '判断题' ? answerShort(q) : q.answer.join('');
+    return `<div class="key-item"><span class="k-no">${String(q.no).padStart(2, '0')}</span><b>${esc(ans)}</b></div>`;
+  }).join('');
+}
+
+function applyFilter() {
+  const q = state.query.trim().toLowerCase();
+  const cards = document.querySelectorAll('.q-card');
+  let shown = 0;
+  const visibleByType = {};
+  cards.forEach(card => {
+    const type = card.dataset.type;
+    const matchType = state.filter === 'all' || state.filter === type;
+    const matchQuery = !q || card.dataset.search.includes(q);
+    const show = matchType && matchQuery;
+    card.style.display = show ? '' : 'none';
+    if (show) { shown++; visibleByType[type] = (visibleByType[type] || 0) + 1; }
+  });
+  document.querySelectorAll('.type-section').forEach(sec => {
+    const count = visibleByType[sec.dataset.type] || 0;
+    sec.style.display = count ? '' : 'none';
+    const secCount = sec.querySelector('.sec-count');
+    if (secCount) {
+      const total = QUESTIONS.filter(x => x.type === sec.dataset.type).length;
+      secCount.textContent = (q || state.filter !== 'all') ? `${count} / ${total} 题` : `${total} 题`;
+    }
+  });
+  document.getElementById('countNote').textContent = `显示 ${shown} / ${QUESTIONS.length}`;
+  document.getElementById('emptyState').classList.toggle('show', shown === 0);
+}
+
+function syncCheckedUI() {
+  QUESTIONS.forEach(q => {
+    const checked = state.checked[qid(q)];
+    if (!checked) return;
+    const card = document.getElementById('q' + q.no);
+    if (!card) return;
+    card.querySelectorAll('.option').forEach(btn => {
+      btn.classList.remove('selected', 'correct', 'wrong');
+      const key = btn.dataset.key;
+      if (q.answer.includes(key)) btn.classList.add('correct');
+      const sel = state.selected[qid(q)];
+      const isSel = q.type === '多选题' ? (sel || []).includes(key) : sel === key;
+      if (isSel && !q.answer.includes(key)) btn.classList.add('wrong');
+    });
+    const resultEl = card.querySelector('.check-result');
+    const ok = isCorrect(q);
+    resultEl.textContent = ok ? '✓ 回答正确' : '✗ 回答有误，查看详解';
+    resultEl.className = 'check-result ' + (ok ? 'ok' : 'bad');
+  });
+}
+
+function checkQuestion(no) {
+  const q = QUESTIONS.find(x => x.no === Number(no));
+  const card = document.getElementById('q' + no);
+  if (!card) return;
+  const sel = state.selected[qid(q)];
+  if (q.type === '填空题') {
+    const input = card.querySelector('.fill-input');
+    if (input) state.selected[qid(q)] = input.value;
+  }
+  if (q.type !== '填空题' && (!sel || (Array.isArray(sel) && sel.length === 0) || sel === '')) {
+    const resultEl = card.querySelector('.check-result');
+    resultEl.textContent = '请先选择答案或输入答案';
+    resultEl.className = 'check-result bad';
+    return;
+  }
+  state.checked[qid(q)] = true;
+  syncCheckedUI();
+  openDetail(card, true);
+  const ok = isCorrect(q);
+  const resultEl = card.querySelector('.check-result');
+  resultEl.textContent = ok ? '✓ 回答正确' : '✗ 回答有误，查看详解';
+  resultEl.className = 'check-result ' + (ok ? 'ok' : 'bad');
+  saveProgress();
+}
+
+function openDetail(card, open) {
+  const detail = card.querySelector('.q-detail');
+  const btn = card.querySelector('.btn-reveal');
+  if (!detail) return;
+  detail.hidden = !open;
+  btn.textContent = open ? '收起详解' : '查看答案与详解';
+}
+
+function saveProgress() {
+  const done = Object.keys(state.checked).filter(k => state.checked[k]).length;
+  const correct = QUESTIONS.filter(q => state.checked[qid(q)] && isCorrect(q)).length;
+  try {
+    localStorage.setItem('gaussdb_html_checked', JSON.stringify(state.checked));
+    localStorage.setItem('gaussdb_html_selected', JSON.stringify(state.selected));
+  } catch (e) {}
+  updateProgress(done, correct);
+}
+
+function updateProgress(done, correct) {
+  const pct = QUESTIONS.length ? Math.round(done / QUESTIONS.length * 100) : 0;
+  document.getElementById('progText').textContent = `${done} / ${QUESTIONS.length}`;
+  document.getElementById('progBar').style.width = pct + '%';
+  const line = document.querySelector('.progress-line');
+  if (line) {
+    let tip = line.querySelector('.prog-correct');
+    if (!tip) { tip = document.createElement('span'); tip.className = 'prog-correct'; line.appendChild(tip); }
+    tip.textContent = done ? `正确 ${correct}` : '';
+    tip.style.cssText = 'font-size:12px;color:var(--green);margin-left:6px;';
+  }
+}
+
+function loadProgress() {
+  try {
+    const c = JSON.parse(localStorage.getItem('gaussdb_html_checked') || '{}');
+    const s = JSON.parse(localStorage.getItem('gaussdb_html_selected') || '{}');
+    if (c && typeof c === 'object') state.checked = c;
+    if (s && typeof s === 'object') state.selected = s;
+  } catch (e) {}
+}
+
+// Events
+document.getElementById('filters').addEventListener('click', e => {
+  const btn = e.target.closest('.pill');
+  if (!btn) return;
+  document.querySelectorAll('#filters .pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.filter = btn.dataset.type;
+  applyFilter();
+});
+
+let searchTimer = null;
+document.getElementById('search').addEventListener('input', e => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { state.query = e.target.value; applyFilter(); }, 80);
+});
+
+document.getElementById('sections').addEventListener('click', e => {
+  const opt = e.target.closest('.option');
+  if (opt) {
+    const no = Number(opt.dataset.no);
+    const q = QUESTIONS.find(x => x.no === no);
+    const key = opt.dataset.key;
+    const card = document.getElementById('q' + no);
+    if (q.type === '多选题') {
+      const cur = new Set(state.selected[no] || []);
+      if (cur.has(key)) cur.delete(key); else cur.add(key);
+      state.selected[no] = [...cur];
+    } else if (q.type !== '填空题') {
+      state.selected[no] = key;
+    }
+    state.checked[no] = false;
+    const resultEl = card.querySelector('.check-result');
+    if (resultEl) { resultEl.textContent = ''; resultEl.className = 'check-result'; }
+    card.querySelectorAll('.option').forEach(btn => {
+      btn.classList.remove('selected', 'correct', 'wrong');
+      if (q.type === '多选题') {
+        if ((state.selected[no] || []).includes(btn.dataset.key)) btn.classList.add('selected');
+      } else if (state.selected[no] === btn.dataset.key) {
+        btn.classList.add('selected');
+      }
+    });
+    saveProgress();
+    return;
+  }
+  if (e.target.closest('.btn-check')) {
+    checkQuestion(e.target.closest('.btn-check').dataset.no);
+    return;
+  }
+  if (e.target.closest('.btn-reveal')) {
+    const btn = e.target.closest('.btn-reveal');
+    const card = document.getElementById('q' + Number(btn.dataset.no));
+    openDetail(card, card.querySelector('.q-detail').hidden);
+  }
+});
+
+document.getElementById('sections').addEventListener('input', e => {
+  if (!e.target.classList.contains('fill-input')) return;
+  state.selected[e.target.dataset.no] = e.target.value;
+  const card = document.getElementById('q' + Number(e.target.dataset.no));
+  state.checked[Number(e.target.dataset.no)] = false;
+  const resultEl = card.querySelector('.check-result');
+  if (resultEl) { resultEl.textContent = ''; resultEl.className = 'check-result'; }
+});
+
+document.getElementById('sections').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.classList.contains('fill-input')) {
+    e.preventDefault();
+    checkQuestion(e.target.dataset.no);
+  }
+});
+
+document.getElementById('expandAll').addEventListener('click', () => {
+  document.querySelectorAll('.q-card').forEach(card => {
+    if (card.style.display !== 'none') openDetail(card, true);
+  });
+});
+document.getElementById('collapseAll').addEventListener('click', () => {
+  document.querySelectorAll('.q-card').forEach(card => openDetail(card, false));
+});
+document.getElementById('printBtn').addEventListener('click', () => {
+  document.querySelectorAll('.q-card').forEach(card => openDetail(card, true));
+  setTimeout(() => window.print(), 80);
+});
+document.getElementById('resetProgress').addEventListener('click', () => {
+  state.checked = {}; state.selected = {};
+  try { localStorage.removeItem('gaussdb_html_checked'); localStorage.removeItem('gaussdb_html_selected'); } catch (e) {}
+  updateProgress(0, 0);
+  render();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== document.getElementById('search')) {
+    e.preventDefault();
+    document.getElementById('search').focus();
+  }
+});
+
+loadProgress();
+render();
+const doneCount = Object.keys(state.checked).filter(k => state.checked[k]).length;
+const correctCount = QUESTIONS.filter(q => state.checked[qid(q)] && isCorrect(q)).length;
+updateProgress(doneCount, correctCount);
+</script>
+</body>
+</html>
